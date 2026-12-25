@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\begin{document}
+\section*{lg-speaker-control: repository layout}
+
+The project follows the rule ``main source repository plus one repository per platform''.
+
+\subsection*{src-lg-speaker-control (main source, no operating-system code)}
+Everything essential and portable, in C++17:
+\begin{itemize}
+  \item frame codec, command atlas, classifier, session, runner (\texttt{include/xboom}, \texttt{src});
+  \item command payload builders and the settings catalogue (\texttt{commands.hpp});
+  \item device name filter and ranking rules (\texttt{devices.hpp});
+  \item the abstract byte link (\texttt{transport.hpp}) and the portable C ABI
+        (\texttt{c\_api.h}, \texttt{c\_api\_link.hpp}) that every platform binds.
+\end{itemize}
+
+\subsection*{src-linux-lg-speaker-control (only what Linux needs)}
+\begin{itemize}
+  \item BlueZ RFCOMM transport (\texttt{rfcomm/});
+  \item the Linux connect shim (\texttt{native/xboom\_linux.cpp}) that opens the link and attaches it to the core;
+  \item the GTK application (\texttt{xboom\_gtk/}), \texttt{bluetoothctl} discovery, XDG configuration;
+  \item the core as the git submodule \texttt{core}.
+\end{itemize}
+
+\subsection*{Future platforms}
+\texttt{src-android-lg-speaker-control} and \texttt{src-windows-lg-speaker-control} supply their own
+transport (BluetoothSocket, Winsock) and call \texttt{xboom::capi::attach\_link}; the core does not change.
+
+\subsection*{test-lg-speaker-control and doc-lg-speaker-control}
+Tests: \texttt{core/tests} (portable suites), \texttt{linux/tests} (RFCOMM and the Python application).
+The frozen Python prototype was removed; its Bluetooth captures are kept in \texttt{evidence/}.
+\end{document}

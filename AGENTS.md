@@ -1,18 +1,18 @@
-# doc_ReapjLgSpeaker: documentation repository (split layout)
+# doc-lg-speaker-control: documentation repository (split layout)
 
 SPLIT LAYOUT. The original single repository (LG_DECOMP, remote reapj_lgSpeaker, submodule framework/xboom of
-src_MatrixPlayer) was split into three independent sibling repositories without history. Old path -> new location:
+src-matrix-player) was split into three independent sibling repositories without history. Old path -> new location:
 
 - ccxxVersion/{CMakeLists.txt,cmake,include,src,platform,.clang-format,.gitignore},
   gtkVersion/{CMakeLists.txt,CMakePresets.json,native,xboom_gtk,xboom-gtk,.clang-format},
-  prototype/{xboom*.py,xboom}, .gitignore  -> src_ReapjLgSpeaker/ (same relative paths)
+  prototype/{xboom*.py,xboom}, .gitignore  -> src-lg-speaker-control/ (same relative paths)
 - ccxxVersion/tests, ccxxVersion/examples, gtkVersion/tests, prototype/tests, and the two btsnoop captures that the
   tests read (prototype/evidence/capture-ui-session-2026-10-24.btsnoop, capture-ui-actions-2026-10-24.btsnoop)
-  -> test_ReapjLgSpeaker/ (same relative paths)
+  -> test-lg-speaker-control/ (same relative paths)
 - every .md/.tex, ccxxVersion/docs (incl. tracked LaTeX outputs), the rest of prototype/evidence/, .opencode/, this
-  AGENTS.md -> doc_ReapjLgSpeaker/ (this repository, same relative paths)
+  AGENTS.md -> doc-lg-speaker-control/ (this repository, same relative paths)
 - The commands below were written for the single tree; now run them from src_/test_: build and test everything with
-  `cmake -S test_ReapjLgSpeaker -B build -G Ninja && cmake --build build && ctest --test-dir build`.
+  `cmake -S test-lg-speaker-control -B build -G Ninja && cmake --build build && ctest --test-dir build`.
 - Changes to the program sources: in src_ ccxxVersion/CMakeLists.txt the XBOOM_BUILD_TESTS / XBOOM_BUILD_EXAMPLES
   options and their targets (xboom_tests, xboom_linux_example) were removed; test_ defines them with the same names.
 - The original had no LICENSE file; none was invented.
@@ -41,7 +41,7 @@ plus a clean-room client for the speaker's Bluetooth SPP protocol.
 | `prototype/` | Python 3 client (`xboom`, `xboom_cli.py`, menu), 99-row protocol atlas, btsnoop decoder, tests. **Protocol authority.** |
 | `ccxxVersion/` | Reusable C++17 core: frame codec, 99-row atlas, passive session state machine, Linux/BlueZ RFCOMM transport. Library only, no CLI. |
 | `gtkVersion/` | GTK 4/libadwaita Python frontend over `ccxxVersion` through a C ABI and ctypes. This is the only tree allowed to depend on PyGObject. |
-| `prototype/evidence/` | 78 append-only observation files in the original repository; here are all of them except the two HCI captures (`.btsnoop`), which live in test_ReapjLgSpeaker/prototype/evidence/ because its tests read them. |
+| `prototype/evidence/` | 78 append-only observation files in the original repository; here are all of them except the two HCI captures (`.btsnoop`), which live in test-lg-speaker-control/prototype/evidence/ because its tests read them. |
 | `prototype/work/` | Unmodified XAPK members and frozen JADX output. Read-only target data. |
 | `prototype/work/apktool/` | Decoded resources and manifest (apktool 3.0.3, `--no-src`); dex copied, not decoded. |
 | `prototype/UI.md` | App UI map: activities, 87 destinations, layouts, flows and presentation. |
@@ -87,7 +87,7 @@ finished. One narrow exception is recorded: on 2026-10-31 apktool decoded the
 resources with `--no-src` to produce `prototype/UI.md`; no code was decoded. Do
 not run JADX, REA, apktool or baksmali against `lg.xapk` or the base APK again
 beyond that decoded resource tree. `prototype/work/jadx/` is frozen output;
-`prototype/evidence/` (this folder plus the two captures in test_ReapjLgSpeaker) is the complete evidence set. Reopening requires an
+`prototype/evidence/` (this folder plus the two captures in test-lg-speaker-control) is the complete evidence set. Reopening requires an
 explicit decision from the user, recorded in `prototype/PLAN.md`. One narrow
 reopening is recorded there: device discovery/selection for the GTK frontend
 (2026-10-31), limited to the original app's bonded/discovered-device filters,

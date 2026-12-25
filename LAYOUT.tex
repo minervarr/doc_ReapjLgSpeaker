@@ -4,10 +4,9 @@
 \begin{document}
 \section*{lg-speaker-control: repository layout}
 
-The project follows the rule ``main source repository plus one repository per platform''.
+Every project has exactly three repositories: source (with the license only), tests and documentation.
 
-\subsection*{src-lg-speaker-control (main source, no operating-system code)}
-Everything essential and portable, in C++17:
+\subsection*{src-lg-speaker-control (source, C++ only, no operating-system code)}
 \begin{itemize}
   \item frame codec, command atlas, classifier, session, runner (\texttt{include/xboom}, \texttt{src});
   \item command payload builders and the settings catalogue (\texttt{commands.hpp});
@@ -16,19 +15,24 @@ Everything essential and portable, in C++17:
         (\texttt{c\_api.h}, \texttt{c\_api\_link.hpp}) that every platform binds.
 \end{itemize}
 
-\subsection*{src-linux-lg-speaker-control (only what Linux needs)}
+\subsection*{src-linux-lg-speaker-control (source of the Linux platform, C++ only)}
 \begin{itemize}
   \item BlueZ RFCOMM transport (\texttt{rfcomm/});
-  \item the Linux connect shim (\texttt{native/xboom\_linux.cpp}) that opens the link and attaches it to the core;
-  \item the GTK application (\texttt{xboom\_gtk/}), \texttt{bluetoothctl} discovery, XDG configuration;
+  \item the connect shim (\texttt{native/xboom\_linux.cpp}) and the shared library \texttt{libxboom\_ffi.so};
   \item the core as the git submodule \texttt{core}.
 \end{itemize}
+Android and Windows will be \texttt{src-android-...} and \texttt{src-windows-...}: each supplies its transport and calls
+\texttt{xboom::capi::attach\_link}; the core does not change.
 
-\subsection*{Future platforms}
-\texttt{src-android-lg-speaker-control} and \texttt{src-windows-lg-speaker-control} supply their own
-transport (BluetoothSocket, Winsock) and call \texttt{xboom::capi::attach\_link}; the core does not change.
+\subsection*{test-lg-speaker-control (tests and examples, not products)}
+\begin{itemize}
+  \item \texttt{core/tests}: portable C++ suites; \texttt{linux/tests}: RFCOMM suite;
+  \item \texttt{examples/linux\_connect.cpp}: command-line connection example;
+  \item \texttt{examples/prototype-python}: the original Python prototype, with its 180 tests and the two Bluetooth captures (\texttt{evidence/});
+  \item \texttt{examples/gtk-python}: the GTK front end over the C ABI, with its 84 tests.
+\end{itemize}
 
-\subsection*{test-lg-speaker-control and doc-lg-speaker-control}
-Tests: \texttt{core/tests} (portable suites), \texttt{linux/tests} (RFCOMM and the Python application).
-The frozen Python prototype was removed; its Bluetooth captures are kept in \texttt{evidence/}.
+\subsection*{doc-lg-speaker-control}
+This repository: layout, history (\texttt{HISTORIA.tex}), the protocol and architecture documents of the core (\texttt{core/}) and the
+notes of the GTK front end (\texttt{linux/}).
 \end{document}

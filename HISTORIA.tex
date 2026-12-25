@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\begin{document}
+\section*{lg-speaker-control: what has been done}
+
+\begin{enumerate}
+  \item \textbf{Prototype (Python).} Protocol study of the LG speaker over Bluetooth RFCOMM, frozen as a stdlib-only prototype
+        with 180 tests and two btsnoop captures (2026-10-24).
+  \item \textbf{C++ core.} Port of the protocol: frame codec, atlas, classifier, session and runner, with a Linux BlueZ RFCOMM layer.
+  \item \textbf{GTK front end.} A Python GTK application over a C ABI facade (84 tests).
+  \item \textbf{Split into three repositories (2026-12-25).} \texttt{src}, \texttt{doc}, \texttt{test}; AGPL-3.0 license.
+  \item \textbf{Renaming.} The repositories became \texttt{src-lg-speaker-control}, \texttt{doc-...}, \texttt{test-...}.
+  \item \textbf{Deep refactor.}
+        The core became operating-system independent: the RFCOMM layer moved to \texttt{src-linux-lg-speaker-control};
+        the C ABI was split into a portable half (core) and the Linux connect shim;
+        the payload builders (lighting, equalizer, sleep timer, settings) and the device ranking rules moved from Python to C++
+        (\texttt{commands.hpp}, \texttt{devices.hpp}) and are reached through the C ABI.
+  \item \textbf{Prototypes become examples.} Both Python programs (prototype and GTK) live in \texttt{test-lg-speaker-control/examples},
+        because they are not final products. Source repositories hold only C++ and the license.
+\end{enumerate}
+
+Verification: from clean clones of GitHub, the 4 ctest tests pass (C++ core, RFCOMM, 180 prototype tests, 84 GTK tests).
+\end{document}

@@ -1,0 +1,3 @@
+# Local LaTeX build output
+*.fdb_latexmk
+*.fls

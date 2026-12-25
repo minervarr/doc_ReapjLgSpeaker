@@ -1,0 +1,1554 @@
+% !TEX program = lualatex
+% ---------------------------------------------------------------------------
+% Talking to the XBOOM — a practical manual for the C++17 SPP core
+%
+% Build (vanilla TeX Live, no shell escape, no external assets):
+%   lualatex xboom-core.tex
+%   lualatex xboom-core.tex
+%   lualatex xboom-core.tex   % repeat until the log has no rerun warning
+%
+% The file is self-contained. The only generated content is the command
+% atlas in Appendix D, copied from prototype/xboom_atlas.py on 2026-10-31.
+% ---------------------------------------------------------------------------
+\documentclass[10pt,a4paper,twocolumn]{article}
+
+% --- page geometry ---------------------------------------------------------
+\usepackage[margin=1in,columnsep=6mm,footskip=10mm]{geometry}
+
+% --- fonts and language ----------------------------------------------------
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{Latin Modern Roman}[Ligatures=TeX]
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
+\setmathfont{Latin Modern Math}
+\usepackage[english]{babel}
+
+% --- typography ------------------------------------------------------------
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{xbblue}{HTML}{1F4E79}
+\definecolor{xbteal}{HTML}{0F6B6B}
+\definecolor{xborange}{HTML}{A44A00}
+\definecolor{xbgray}{HTML}{F4F4F4}
+\definecolor{xblightblue}{HTML}{EAF1F8}
+\definecolor{xblightorange}{HTML}{FDF3EA}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\wire}[1]{\texttt{\scriptsize #1}}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\usepackage{enumitem}
+\setlist{itemsep=0.15em,topsep=0.3em,parsep=0pt,leftmargin=1.2em}
+\setlist[enumerate]{before=\raggedright}
+\setlist[itemize]{before=\raggedright}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+
+% --- section styling -------------------------------------------------------
+\titleformat{\section}
+  {\large\bfseries\color{xbblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{xbteal}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}{\thesubsubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .1ex}{0.7ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{0.4ex}
+\titlespacing*{\subsubsection}{0pt}{1ex plus .2ex}{0.3ex}
+
+% --- page style ------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily LG XBOOM SPP}
+\fancyhead[R]{\footnotesize\sffamily C++17 core manual}
+\fancyfoot[C]{\footnotesize\thepage\ \textperiodcentered\ \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\thepage\ \textperiodcentered\ \pageref{LastPage}}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% --- paragraph shape -------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.12em minus 0.05em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\emergencystretch=1.5em
+
+% --- boxes -----------------------------------------------------------------
+\tcbset{
+  enhanced,
+  boxrule=0.4pt,
+  arc=1.5pt,
+  left=5pt, right=5pt, top=3pt, bottom=3pt,
+  before skip=0.6em, after skip=0.6em,
+}
+\newtcolorbox{keybox}[1]{%
+  colback=xblightblue, colframe=xbblue!65,
+  colbacktitle=xbblue!80, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+}
+\newtcolorbox{warnbox}[1]{%
+  colback=xblightorange, colframe=xborange!70,
+  colbacktitle=xborange!80, coltitle=white,
+  fonttitle=\bfseries\small, title={#1},
+}
+\newtcolorbox{notebox}{%
+  colback=xbgray, colframe=black!25,
+  fontupper=\small,
+}
+
+% --- code listings ---------------------------------------------------------
+\lstdefinestyle{cpp}{
+  language=C++,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{xbblue},
+  commentstyle=\color{black!55}\itshape,
+  stringstyle=\color{xbteal},
+  numbers=none,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{xbgray},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  aboveskip=0.5em,
+  belowskip=0.5em,
+  captionpos=b,
+}
+\lstdefinestyle{shell}{
+  language=bash,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{xbblue},
+  commentstyle=\color{black!55}\itshape,
+  numbers=none,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{xbgray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+  aboveskip=0.5em,
+  belowskip=0.5em,
+  captionpos=b,
+}
+\lstset{style=cpp}
+
+% --- links -----------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=xbblue,
+  urlcolor=xbblue,
+  citecolor=xbblue,
+  pdftitle={Talking to the XBOOM: a practical manual for the C++17 SPP core},
+  pdfauthor={LG_DECOMP project},
+  pdfsubject={LG XBOOM SPP protocol and C++17 implementation},
+  pdfkeywords={Bluetooth, RFCOMM, SPP, LG XBOOM, C++17, protocol},
+}
+\usepackage{bookmark}
+\usepackage{cleveref}
+\crefname{lstlisting}{listing}{listings}
+\Crefname{lstlisting}{Listing}{Listings}
+
+% --- TikZ styles -----------------------------------------------------------
+\tikzset{
+  byte/.style={
+    draw=xbblue!60, fill=xblightblue, minimum height=0.62cm,
+    font=\ttfamily\scriptsize, inner sep=2pt, anchor=west,
+  },
+  layer/.style={
+    draw=xbblue!65, fill=xblightblue, rounded corners=2pt,
+    minimum width=0.88\linewidth, minimum height=0.95cm,
+    align=center, font=\small,
+  },
+  arrow/.style={-{Latex[length=2mm]}, thick, draw=xbblue!70},
+  note/.style={font=\scriptsize\itshape, text=black!65, align=left},
+}
+
+% ---------------------------------------------------------------------------
+\begin{document}
+
+\title{%
+  \vspace{-1.2cm}
+  {\color{xbblue}\rule{\linewidth}{1.2pt}}\\[0.7em]
+  \Huge\bfseries Talking to the XBOOM\\[0.35em]
+  \Large A practical manual for the C++17 SPP core\\[0.4em]
+  {\color{xbblue}\rule{\linewidth}{0.5pt}}}
+\author{\Large LG\_DECOMP project}
+\date{Version 0.1.0 \textperiodcentered\ 31 October 2026}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent
+The LG XBOOM speaker and the Android app that controls it share a small binary
+protocol over Bluetooth RFCOMM. This manual explains that protocol as the
+C++17 library in \texttt{ccxxVersion/} implements it, why the library is
+shaped the way it is, and how to use it without repeating the reverse
+engineering. It is written for the programmer who has to make a speaker do
+something, and for the maintainer who has to change the code later.
+\end{abstract}
+
+\begin{notebox}
+\textbf{Status of this document.} It describes \texttt{xboom} 0.1.0 as it
+stands on 31 October 2026. The APK analysis is closed; the protocol facts are
+frozen. Two confirmed defects and the planned payload builders are marked
+explicitly, so nothing here claims that unfinished work already exists.
+\end{notebox}
+
+\tableofcontents
+
+\vspace{1em}
+
+\section{The short version}
+
+The speaker speaks a protocol the project calls ``AT''. Every message starts
+with the two bytes \texttt{41 54}, the ASCII letters \texttt{A} and \texttt{T}.
+What follows is a channel byte, a command byte, a length, a payload and a
+checksum. A whole message is rarely longer than a few dozen bytes.
+
+The C++ tree implements that conversation. It is a library: it opens no socket
+until you call it, reads no configuration, prints nothing and has no command
+line. You bring the application; the library brings four things:
+
+\begin{itemize}
+  \item the frame codec, including an incremental parser that survives split
+        reads and garbage;
+  \item a 99-row command atlas with the channel policy and the evidence level
+        of every outbound row;
+  \item a passive session state machine that learns the speaker's state and
+        produces the two frames the app sends automatically;
+  \item a Linux/BlueZ RFCOMM transport, because that is the platform this
+        project was verified on.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\toprule
+\textbf{In the library} & \textbf{Left to the application}\\
+\midrule
+Frame layout, checksum, parser & CLI, menus, JSON, logging\\
+Command atlas and major policy & Device discovery and ranking\\
+Session learning and state & Host media through MPRIS\\
+Keepalive and App Connect ack & Firmware upload, factory reset\\
+RFCOMM transport (Linux) & Android/Apple transports\\
+Dependency-free tests & Formatting and presentation\\
+\bottomrule
+\end{tabularx}
+\caption{The boundary this library draws.}
+\label{tab:boundary}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}X@{}}
+\toprule
+\textbf{Item} & \textbf{Value}\\
+\midrule
+App & \texttt{com.lge.media.lgxboom} 1.12.41 (11241)\\
+Base APK & \texttt{0b600ac5...8f573d}\\
+XAPK & \texttt{78c8fefd...b0037c}\\
+Speaker & LG-PL7 \texttt{54:15:89:22:C5:D9}, firmware 0.10.5\\
+\bottomrule
+\end{tabularx}
+\caption{The target of the analysis. Digests are abbreviated; the full
+values are in \texttt{prototype/AGENTS.md}.}
+\label{tab:target}
+\end{table}
+
+\subsection{The one rule: evidence first}
+
+The protocol was reconstructed from a decompiled APK and from captures. Every
+claim in the source tree carries one of three labels, and the labels are never
+promoted by resemblance:
+
+\begin{keybox}{Observed, derived, inferred}
+\textbf{Observed} means seen on the LG-PL7 speaker or in a btsnoop capture.
+\textbf{Derived} means computed from observed bytes, such as the checksum or a
+field offset. \textbf{Inferred} means reconstructed from the decompiled app
+and not yet seen live.
+\end{keybox}
+
+When the manual says ``observed'', it means the bytes were seen on the device.
+When it says ``the app does X'', the source is a decompiled call site recorded
+in \texttt{prototype/PROTOCOL.md} and in the atlas. The C++ tree consumes those
+facts; it does not re-derive them, and it does not run the APK.
+
+\subsection{Where the truth lives}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm}X@{}}
+\toprule
+\textbf{File} & \textbf{What it is authoritative for}\\
+\midrule
+\texttt{prototype/PROTOCOL.md} & the full wire and command ledger\\
+\texttt{prototype/REPORT.md} & findings, limits, evidence index\\
+\texttt{prototype/xboom\_atlas.py} & the reference atlas (99 rows)\\
+\texttt{src/atlas.cpp} & the C++ atlas, hand-translated\\
+\texttt{docs/PROTOCOL.md} & the C++ protocol ledger\\
+\texttt{docs/API.md} & the public C++ API\\
+\texttt{docs/ARCHITECTURE.md} & layers and ownership\\
+\texttt{docs/VERIFICATION.md} & commands actually run\\
+\bottomrule
+\end{tabularx}
+\caption{Sources of truth. When they disagree, the prototype and the C++
+headers win over this manual.}
+\end{table}
+
+\section{The wire in five minutes}
+
+A frame is a sentence with six parts. The model byte is the channel, the
+command byte is the verb, and the payload is the object. The length and the
+checksum keep the receiver honest.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\node[byte, minimum width=1.05cm] (magic) {41 54};
+\node[byte, right=0pt of magic, minimum width=0.72cm] (model) {model};
+\node[byte, right=0pt of model, minimum width=0.72cm] (cmd) {cmd};
+\node[byte, right=0pt of cmd, minimum width=0.62cm] (len) {len};
+\node[byte, right=0pt of len, minimum width=1.55cm] (payload) {payload};
+\node[byte, right=0pt of payload, minimum width=1.0cm] (sum) {chk};
+\foreach \n/\t in {magic/0--1, model/2, cmd/3, len/4, payload/5\ldots 4+N, sum/5+N}
+  \node[below=1pt of \n, font=\scriptsize] {\t};
+\end{tikzpicture}
+\caption{The frame. All fields are one byte except the payload and the two
+magic bytes.}
+\label{fig:frame}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}c c X@{}}
+\toprule
+\textbf{Offset} & \textbf{Size} & \textbf{Field}\\
+\midrule
+0 & 1 & \texttt{0x41}, ASCII \texttt{A}\\
+1 & 1 & \texttt{0x54}, ASCII \texttt{T}\\
+2 & 1 & model (channel / major)\\
+3 & 1 & command (minor)\\
+4 & 1 & payload length $N$, 0--255\\
+5 & $N$ & payload\\
+$5+N$ & 1 & checksum\\
+\bottomrule
+\end{tabularx}
+\caption{Frame layout. Total length is $6+N$.}
+\label{tab:layout}
+\end{table}
+
+\subsection{The checksum}
+
+The checksum includes the length byte and every payload byte:
+\[
+  \begin{aligned}
+    s &= (N + \textstyle\sum \mathrm{payload}) \bmod 0x100,\\
+    \mathrm{chk} &= (0x100 - s) \bmod 0x100.
+  \end{aligned}
+\]
+A frame that sets the volume to 15 on a model-7 speaker is:
+
+\begin{lstlisting}[style=shell, caption={A complete volume frame.}, label={lst:volume-frame}]
+41 54 07 02 02 1e 0f d1
+\end{lstlisting}
+
+The arithmetic is short enough to check by hand:
+$N = 2$, payload bytes \texttt{1e} and \texttt{0f}, so
+$2 + 0x1e + 0x0f = 0x2f$ and $0x100 - 0x2f = 0xd1$.
+
+The library exposes \texttt{checksum(length, payload)} and
+\texttt{build\_frame(model, cmd, payload)}. The builder throws
+\texttt{std::invalid\_argument} when the payload is longer than 255 bytes,
+because the one-byte length field cannot represent it. That is a programmer
+error, not a protocol condition.
+
+\subsection{Reading a stream}
+
+A socket does not deliver frames; it delivers bytes. The parser has to find the
+next \texttt{41 54}, wait until the declared length has arrived, and resynchronise
+when the stream contains noise. \texttt{FrameParser} does exactly that:
+
+\begin{lstlisting}[caption={The incremental parser in a read loop.}, label={lst:parser}]
+xboom::FrameParser parser;
+for (;;) {
+  const auto read =
+      transport.receive_some(buffer, 250ms);
+  if (!read.ok()) continue;
+  const auto frames = parser.feed(
+      {buffer.data(), read.bytes});
+  for (const auto& frame : frames) {
+    // use frame.checksum_ok
+  }
+}
+\end{lstlisting}
+
+The rules are worth knowing before debugging a capture:
+
+\begin{itemize}
+  \item Bytes before the next \texttt{41 54} are discarded. A lone trailing
+        \texttt{41} is kept, because it may be the first half of a frame split
+        across two reads.
+  \item An incomplete frame stays buffered. The buffer is bounded: a candidate
+        frame can never exceed 261 bytes ($6 + 255$).
+  \item A complete frame with a bad checksum is \emph{returned}, with
+        \texttt{checksum\_ok == false}. The caller can log it; the session does
+        not learn from it and does not answer it.
+  \item The parser never throws on malformed input. It returns fewer frames
+        and keeps the remainder.
+\end{itemize}
+
+\begin{warnbox}{A checksum is not authentication}
+The protocol is plaintext and unauthenticated. The checksum catches line noise
+and framing mistakes; it does not stop a malicious peer. Do not use it as a
+security boundary, and do not send credentials over it.
+\end{warnbox}
+
+\section{Channels and direction}
+
+The byte at offset 2 is the \emph{major}, also called the model or the channel.
+It selects a command namespace. The app has one learned device channel and a
+handful of fixed channels that it hardcodes for specific jobs.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.3cm}L{1.6cm}X@{}}
+\toprule
+\textbf{Major} & \textbf{Role} & \textbf{Typical commands}\\
+\midrule
+device (default \texttt{0x07}) & main control & volume, lighting, EQ, DJ, karaoke\\
+\texttt{0x00} & controller & keepalive, query, App Connect ack, disconnect\\
+\texttt{0x0D} & settings & settings toggles, sleep timer, one-touch, healing\\
+\texttt{0x41} & USB media & file list, track selection, USB transport\\
+\texttt{0x0E} & firmware & firmware transfer (not implemented)\\
+\texttt{0x0C} & device info & identity blocks, CDN progress poll\\
+\bottomrule
+\end{tabularx}
+\caption{The major channels. The device major is learned at runtime; the
+others are fixed by the app.}
+\label{tab:channels}
+\end{table}
+
+The device major comes from \texttt{k6.a.y1()} in the app, initialised to 7.
+The setter \texttt{k6.a.da(byte)} has no decompiled caller except an
+incomplete inbound handler, so model learning is a real path that is only
+partly mapped. The C++ session therefore starts at 7, accepts a configured
+value, and records the peer's reported id separately instead of silently
+rewriting the model.
+
+\subsection{The same byte means different things}
+
+This is the single most common source of mistakes. A command byte is only
+meaningful together with its channel. The atlas encodes that with
+\texttt{MajorPolicy}:
+
+\begin{itemize}
+  \item \texttt{MajorPolicy::Device} means ``send with the learned device
+        major''. \texttt{find\_outbound(cmd, std::nullopt)} selects these rows.
+  \item \texttt{MajorPolicy::Fixed} means ``send with \texttt{fixed\_major}
+        regardless of the learned model''. \texttt{find\_outbound(cmd, 0x0D)}
+        selects the settings row.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Command} & \textbf{Channel} & \textbf{Meaning}\\
+\midrule
+\texttt{0x14} & \texttt{0x0D} & sleep timer, payload \texttt{[1, minutes]}\\
+\texttt{0x14} & \texttt{0x00} & App Connect acknowledgement\\
+\texttt{0x49} & device & lighting theme / My Style / Jellybean\\
+\texttt{0x49} & \texttt{0x0D} & LED display setting\\
+\texttt{0x02} & device & volume write or echo\\
+\texttt{0x02} & \texttt{0x0C} & CDN firmware progress poll\\
+\bottomrule
+\end{tabularx}
+\caption{Three command bytes with two meanings each. The channel is part of the
+command's identity.}
+\label{tab:collisions}
+\end{table}
+
+\subsection{Direction is a separate namespace}
+
+Inbound command bytes do not share the outbound table. The clearest example is
+\texttt{0x0B}: outbound it is a display notification for the app's own player;
+inbound it is a pause request from the speaker, or, when the major is
+\texttt{0x00} and the payload is \texttt{[07]}, the keepalive reply. The
+classifier checks that special case before it consults the inbound table.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Byte} & \textbf{Outbound} & \textbf{Inbound}\\
+\midrule
+\texttt{0x0A} & display notification: playing & play request from the speaker\\
+\texttt{0x0B} & display notification: paused & pause request / keepalive reply\\
+\texttt{0x0C} & never sent & stop request from the speaker\\
+\texttt{0x14} & sleep timer or App Connect ack & App Connect request\\
+\texttt{0x16} & query & query reply\\
+\bottomrule
+\end{tabularx}
+\caption{Direction matters. Do not reuse the outbound labels for inbound
+frames.}
+\label{tab:direction}
+\end{table}
+
+\subsection{Classification}
+
+\texttt{classify(frame, direction)} returns a \texttt{FrameClassification}:
+a \texttt{FrameKind}, a label, pointers to the matching atlas rows and, for
+lighting and mood, the payload sub-type. It does not format text. The function
+is deliberately small: applications can build logs, UI labels or metrics on
+top of it without inheriting a locale or a colour policy.
+
+For outbound frames the classifier first checks whether the major is one of the
+channels the app hardcodes (\texttt{0x00}, \texttt{0x0C}, \texttt{0x0D},
+\texttt{0x0E}, \texttt{0x41}). If so, it looks up the fixed row; otherwise it
+looks up the device row; if neither matches, it falls back to the first row for
+the command and labels it. This is a heuristic, not a proof: a device whose
+learned major happens to equal a fixed channel can be ambiguous. The atlas
+knows the difference; the frame alone sometimes does not.
+
+\begin{warnbox}{Known issue in this snapshot}
+An outbound \texttt{0x0C/0x02} frame is currently reported as
+\texttt{FrameKind::Volume}, although its atlas row is \texttt{cdn\_progress\_poll}
+with feature \texttt{firmware}. The unconditional \texttt{0x02} override in
+\texttt{src/classify.cpp} wins over the atlas. The planned Stage 1 fix removes
+the override and lets the atlas row decide. See \cref{sec:roadmap}.
+\end{warnbox}
+
+\section{The command atlas}
+
+The atlas is data, not behaviour. It has one row per outbound
+\texttt{(channel, command)} pair the app actually sends. The C++ table has 99
+rows, the same count as the Python reference; a test pins the number so that a
+change is deliberate.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Field} & \textbf{Meaning}\\
+\midrule
+\texttt{cmd} & command byte\\
+\texttt{name} & stable label used by \texttt{classify()}\\
+\texttt{payload} & the shape, as prose; not a parser\\
+\texttt{major\_policy} & device major or fixed major\\
+\texttt{fixed\_major} & the channel when the policy is fixed\\
+\texttt{feature} & grouping such as \texttt{lighting} or \texttt{settings}\\
+\texttt{source} & the decompiled call site, for provenance\\
+\texttt{note} & caveats, traps and observations\\
+\texttt{evidence} & \texttt{Static} or \texttt{Observed}\\
+\bottomrule
+\end{tabularx}
+\caption{Anatomy of an atlas row. The C++ table lives in \texttt{src/atlas.cpp}.}
+\label{tab:atlas-row}
+\end{table}
+
+\subsection{A representative slice}
+
+The full table is in Appendix~\ref{app:atlas}. A small slice shows the shape of the
+data and the kind of caveat it carries.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{0.9cm}L{2.8cm}L{1.0cm}X@{}}
+\toprule
+\textbf{Cmd} & \textbf{Name} & \textbf{Major} & \textbf{Feature}\\
+\midrule
+\texttt{0x02} & \texttt{volume} & dev & volume\\
+\texttt{0x03} & \texttt{state\_query} & dev & status\\
+\texttt{0x0A} & \texttt{play} & dev & playback\\
+\texttt{0x14} & \texttt{sleep\_timer} & \texttt{0x0D} & sleep timer\\
+\texttt{0x14} & \texttt{app\_connect\_ack} & \texttt{0x00} & connection\\
+\texttt{0x1F} & \texttt{eq\_bands} & dev & equalizer\\
+\texttt{0x48} & \texttt{dual\_play} & dev & dual play / twin mode\\
+\texttt{0x49} & \texttt{lighting\_theme} & dev & lighting\\
+\texttt{0x49} & \texttt{led\_display} & \texttt{0x0D} & settings\\
+\texttt{0x5A} & \texttt{one\_touch\_mode} & \texttt{0x0D} & one-touch\\
+\texttt{0x67} & \texttt{eq\_status\_query} & dev & equalizer\\
+\texttt{0x69} & \texttt{mood} & dev & sound mode\\
+\texttt{0x0E} & \texttt{firmware\_data} & \texttt{0x0E} & firmware\\
+\texttt{0x46} & \texttt{factory\_reset} & dev & factory reset\\
+\bottomrule
+\end{tabularx}
+\caption{Representative rows. Note the two \texttt{0x14} rows and the two
+\texttt{0x49} rows.}
+\label{tab:atlas-slice}
+\end{table}
+
+\subsection{Major policy in practice}
+
+\texttt{major\_for(row, device\_major)} answers the only question a sender
+needs: which byte goes at offset 2? For a device row it returns the learned
+model; for a fixed row it returns the fixed channel. The session builders use
+it implicitly; a custom application should use it instead of hardcoding 7.
+
+\subsection{Risk metadata}
+
+Two command families are dangerous enough to be metadata in the library:
+\texttt{0x0E} is the firmware transfer channel, and \texttt{0x46} is the
+factory/reset family. \texttt{risk\_of(cmd, payload)} reports them. The library
+does not send either family and has no builder for them; the metadata exists so
+that an application can refuse them, not so that the core can perform them.
+
+\begin{warnbox}{Firmware and factory reset}
+Firmware transfer can brick the speaker. Factory reset erases its state.
+Neither is implemented in this tree. Do not add a convenience builder for them
+without a design decision, a recovery plan and explicit approval for the run.
+\end{warnbox}
+
+\subsection{The enums that prevent typos}
+
+The header also carries the payload enums that were recovered from the APK.
+They are wire values, not display strings.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}L{1.6cm}X@{}}
+\toprule
+\textbf{Enum} & \textbf{Wire values} & \textbf{Meaning}\\
+\midrule
+\texttt{LightingTheme} & 0, 16--26 & LED theme for \texttt{0x49 [0, theme]}\\
+\texttt{LightingMood} & 0--4 & colour group for \texttt{0x6D/0x6E/0x73}\\
+\texttt{JellybeanColor} & 20--25 & Jellybean colour device IDs\\
+\texttt{MyStyleColor} & bits 0--7 & bit position in the My Style mask\\
+\texttt{Eq} & 0--4, 255 & EQ payload sub-types\\
+\texttt{Mood} & 0--3, 255 & \texttt{0x69} sub-types\\
+\texttt{Color} & 0--5, 255 & \texttt{0x6D} sub-types\\
+\texttt{PlayMode} & 0--2 & auto-DJ mode\\
+\bottomrule
+\end{tabularx}
+\caption{The most useful payload enums. The full list is in \texttt{atlas.hpp}.}
+\label{tab:enums}
+\end{table}
+
+\begin{warnbox}{Theme is not mood}
+\texttt{0x49 [0, theme]} selects a visible LED pattern. \texttt{0x69 [1, mood]}
+selects a colour group used by \texttt{0x6D}, \texttt{0x6E} and \texttt{0x73}.
+Sending a mood value in a theme slot selects no theme. Sending a theme value in
+a mood slot selects nothing useful. The PL7 advertises themes 0, 16, 19, 20 and
+26; it does not answer the mood probe.
+\end{warnbox}
+
+\section{Session state}
+
+\texttt{Session} is a passive state machine. It owns no socket, starts no
+thread and never sleeps. Time is an argument, so a test can feed a frame at an
+arbitrary \texttt{Clock::time\_point} and expect exactly the same behaviour as
+production. All public methods are internally synchronized; \texttt{snapshot()}
+returns a copy of the state, which is the only supported way to read it while
+another thread is using the session.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=2.5mm]
+\node[layer, minimum height=0.75cm] (bytes) {received bytes};
+\node[layer, below=of bytes, minimum height=0.75cm] (ingest)
+  {\texttt{ingest(bytes, now)}};
+\node[layer, below=of ingest, minimum height=0.75cm] (parse)
+  {\texttt{FrameParser} $\to$ frames};
+\node[layer, below=of parse, minimum height=0.75cm] (learn)
+  {learning rules $\to$ \texttt{SessionState}};
+\draw[arrow] (bytes) -- (ingest);
+\draw[arrow] (ingest) -- (parse);
+\draw[arrow] (parse) -- (learn);
+\end{tikzpicture}
+\caption{The ingest path. Nothing blocks and nothing is sent implicitly. Bad
+checksums are returned to the caller but skipped by the learning rules.}
+\label{fig:ingest}
+\end{figure}
+
+\subsection{Lifecycle}
+
+\begin{enumerate}
+  \item Construct with a \texttt{SessionConfig}: model, volume state byte,
+        volume maximum and the two intervals. Invalid values throw
+        \texttt{std::invalid\_argument}.
+  \item Feed received bytes with \texttt{ingest(bytes, now)}. It returns every
+        parsed frame plus any frame the caller should send now (currently the
+        App Connect ack).
+  \item Ask for a keepalive with \texttt{poll(now)}. The first call is
+        immediate; later calls respect \texttt{keepalive\_interval}.
+  \item Build frames with \texttt{build\_volume()}, \texttt{build\_command()}
+        or one of the query builders.
+  \item Call \texttt{note\_sent(frame)} after a successful transport send. It
+        counts the frame and learns \texttt{last\_volume} from a valid
+        \texttt{0x02}.
+  \item Read state with \texttt{snapshot()}.
+\end{enumerate}
+
+\subsection{What the session learns}
+
+The learning rules mirror the prototype's observed behaviour. Unknown blocks
+are kept raw; no field is invented because a byte ``looks right''.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}X@{}}
+\toprule
+\textbf{Inbound} & \textbf{State change}\\
+\midrule
+\texttt{0x03} state block & raw block; if it starts \texttt{FF 00}, volume state and level\\
+\texttt{0x02} volume echo & volume state byte, reported and last level\\
+\texttt{0x16} \texttt{[00, major, minor]} & peer id and firmware\\
+\texttt{0x67} & raw EQ block\\
+\texttt{0x48} & raw dual-play block\\
+\texttt{0x49 [00, theme]} & current lighting theme\\
+\texttt{0x49 [02, \ldots]} & supported theme list\\
+\texttt{0x49 [05, theme, count, \ldots]} & supported colours per theme\\
+\texttt{0x49 [07, speed, beat, colour]} & Jellybean state\\
+\texttt{0x69 [00, mood]} & mood supported, current mood\\
+\texttt{0x69 [02, \ldots]} & mood supported, mood list\\
+\texttt{0x1F [00, preset]} & EQ preset\\
+inbound \texttt{0x14}, six bytes & rate-limited App Connect ack\\
+\bottomrule
+\end{tabularx}
+\caption{Session learning rules. Everything else is passed through, not
+decoded.}
+\label{tab:learning}
+\end{table}
+
+\subsection{The volume story}
+
+Volume is the best example of the library's caution.
+
+\begin{itemize}
+  \item \texttt{build\_volume(level)} clamps to \texttt{0..volume\_max} and
+        uses the learned state byte. On the PL7 the state byte is
+        \texttt{0x1E}, so volume 15 is \texttt{1e 0f}.
+  \item \texttt{note\_sent(frame)} increments \texttt{tx\_count} and learns
+        \texttt{last\_volume} from a valid \texttt{0x02} frame. A failed send
+        is not counted.
+  \item The speaker echoes the write, and the \texttt{0x03} state block carries
+        the level at byte 3 when the block starts \texttt{FF 00}. Both update
+        \texttt{reported\_volume}.
+  \item \texttt{next\_volume\_step(delta)} uses \texttt{last\_volume}, then
+        \texttt{reported\_volume}. If neither exists it returns
+        \texttt{std::nullopt}. It never invents a starting level.
+\end{itemize}
+
+\subsection{The two automatic sends}
+
+Only two frames are ever produced without an explicit request:
+
+\begin{enumerate}
+  \item the keepalive, \texttt{41 54 00 0b 00 00}, first immediately and then
+        every \texttt{keepalive\_interval} (default 3 s);
+  \item the App Connect ack, \texttt{41 54 00 14 07 01 <mac\ldots> <chk>},
+        rate-limited to one per \texttt{auth\_ack\_interval} (default 5 s).
+\end{enumerate}
+
+The rate limit is not arbitrary. The speaker re-sends the App Connect request
+immediately after every ack; acking each repeat produced 104 acks in 1.5 s in
+one session. One ack per interval is enough to keep the link up.
+
+\subsection{Bad checksums do not become state}
+
+The prototype parsed a frame and then learned from it even when the checksum
+failed. The C++ session returns the frame to the caller, counts it in
+\texttt{rx\_count}, and stops there: no learning, no automatic ack. This is a
+deliberate hardening and the one place where behaviour differs from the Python
+reference without a protocol reason. It is recorded in \texttt{docs/PORTING.md}.
+
+\subsection{A manual loop}
+
+If you already have an event loop, use \texttt{Session} directly.
+
+\begin{lstlisting}[caption={A transport loop without the runner.}, label={lst:session-loop}]
+xboom::Session session;
+xboom::SessionConfig config;
+config.model = 0x07;
+config.volume_max = 30;
+
+for (;;) {
+  const auto read =
+      transport.receive_some(buffer, 250ms);
+  if (read.ok() && read.bytes > 0) {
+    auto result = session.ingest(
+        {buffer.data(), read.bytes},
+        xboom::Clock::now());
+    for (const auto& frame : result.frames) {
+      // log or display
+    }
+    for (const auto& frame :
+         result.automatic_outbound) {
+      transport.send_all(frame.raw);
+      session.note_sent(frame);
+    }
+  }
+  if (auto ka = session.poll(
+          xboom::Clock::now())) {
+    transport.send_all(ka->raw);
+    session.note_sent(*ka);
+  }
+}
+\end{lstlisting}
+
+\section{The runner}
+
+\texttt{SessionRunner} is the optional convenience layer. It owns one
+\texttt{ITransport} and one \texttt{Session}, starts a reader thread and a
+keepalive timer, serializes writes with a mutex, feeds received bytes to the
+session, sends the automatic frames and invokes your callbacks.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm]
+\node[layer, minimum height=0.8cm] (app) {application};
+\node[layer, below=of app, minimum height=0.8cm] (runner)
+  {\texttt{SessionRunner}\\ \scriptsize reader thread + timer thread};
+\node[layer, below=of runner, minimum height=0.8cm, fill=white, draw=xbteal!70]
+  (it) {\texttt{ITransport}};
+\node[layer, below=of it, minimum height=0.8cm] (linux)
+  {\texttt{xboom\_platform\_linux}};
+\draw[arrow] (app) -- (runner);
+\draw[arrow] (runner) -- (it);
+\draw[arrow] (it) -- (linux);
+\end{tikzpicture}
+\caption{The runner owns the transport. The core never sees a socket header;
+only the bottom layer is platform code.}
+\label{fig:runner}
+\end{figure}
+
+\subsection{Startup order matters}
+
+The probe in \texttt{connect\_speaker()} may read the App Connect request
+before the runner exists. If those bytes are dropped, the handshake is lost.
+The correct order is:
+
+\begin{enumerate}
+  \item connect and probe;
+  \item construct the runner with the returned transport;
+  \item feed \texttt{speaker.initial\_bytes} to \texttt{runner.session().ingest()};
+  \item send any \texttt{automatic\_outbound} frames with \texttt{runner.send()};
+  \item call \texttt{runner.start()}.
+\end{enumerate}
+
+\texttt{send()} is allowed before \texttt{start()} precisely for this case.
+
+\begin{lstlisting}[caption={The full Linux lifecycle.}, label={lst:runner-lifecycle}]
+using namespace xboom;
+using namespace xboom::platform::linux_os;
+
+ConnectOptions options;
+options.address = *BluetoothAddress::parse(
+    "AA:BB:CC:DD:EE:FF");
+auto speaker = connect_speaker(options);
+
+SessionRunner runner(
+    std::move(speaker.transport), {},
+    callbacks);
+
+auto handshake = runner.session().ingest(
+    ByteSpan(speaker.initial_bytes),
+    Clock::now());
+for (const auto& frame :
+     handshake.automatic_outbound)
+  runner.send(frame);
+
+runner.start();
+runner.send(
+    runner.session().build_full_query());
+// ... callbacks run ...
+runner.stop();
+\end{lstlisting}
+
+\subsection{Sending a frame versus sending raw bytes}
+
+\texttt{send(frame)} rebuilds the wire bytes from \texttt{model}, \texttt{cmd}
+and \texttt{payload}, ignores \texttt{frame.raw}, and calls
+\texttt{note\_sent()} after a successful write. It is the normal path.
+
+\texttt{send\_raw(bytes)} writes exact bytes and changes nothing: no tx count,
+no learned state. It is the escape hatch for experiments and for replaying a
+capture.
+
+\subsection{Shutdown and callbacks}
+
+\begin{itemize}
+  \item \texttt{stop()} is idempotent. It closes the transport, wakes both
+        threads and joins them.
+  \item \texttt{on\_closed} is emitted at most once when the peer closes the
+        link. A local \texttt{stop()} does not emit it.
+  \item Callbacks run on the runner's threads. They must not throw, call
+        \texttt{stop()} or destroy the runner synchronously.
+  \item There is no automatic reconnect. Create a new transport and a new
+        runner; the old learned state is not transferred automatically.
+\end{itemize}
+
+\begin{warnbox}{Known issues in this snapshot}
+\texttt{SessionRunner::running()} stays \texttt{true} after the reader exits
+because the peer closed the link, so a dead runner still reports itself alive
+and \texttt{start()} silently does nothing. The reader also does not wake the
+timer on exit, so a keepalive may be attempted once more. A restart after a
+callback-initiated \texttt{stop()} can assign over a joinable thread. Stage 1
+fixes the lifecycle and adds tests; see \cref{sec:roadmap}.
+\end{warnbox}
+
+\section{The Linux transport}
+
+On Linux the speaker is reached through BlueZ and an RFCOMM socket. The app
+resolves one of two service UUIDs with SDP; the C++ library takes a channel
+number instead, because the channel is what the socket API needs and because
+the prototype already established the useful channels on the PL7.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}X@{}}
+\toprule
+\textbf{Setting} & \textbf{Default}\\
+\midrule
+\texttt{preferred\_channels} & 1, 2, 4, 13\\
+\texttt{scan\_all} & \texttt{true}: then 1--30\\
+\texttt{connect\_timeout} & 8 s\\
+\texttt{probe\_timeout} & 1.5 s\\
+\texttt{channel} & unset: scan; set: trust it\\
+\bottomrule
+\end{tabularx}
+\caption{\texttt{ConnectOptions}. An explicit channel is trusted without a
+probe.}
+\label{tab:connect-options}
+\end{table}
+
+The PL7 observation is worth keeping in mind: channels 1 and 2 speak the AT
+protocol; channels 4 and 13 accept a connection but answer \texttt{ff 55...}.
+That is why a successful \texttt{connect()} is not enough. The probe sends the
+keepalive and waits for any valid frame. A channel that does not answer is
+closed and the next candidate is tried.
+
+\begin{lstlisting}[caption={Connecting and inspecting the plan.}, label={lst:connect}]
+ConnectOptions options;
+options.address = *BluetoothAddress::parse(
+    "AA:BB:CC:DD:EE:FF");
+for (int channel : channel_plan(options))
+  std::cout << channel << '\n';
+
+auto speaker = connect_speaker(options);
+std::cout << "channel "
+          << speaker.channel << '\n';
+\end{lstlisting}
+
+\subsection{Errors}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}X@{}}
+\toprule
+\textbf{Code} & \textbf{Meaning}\\
+\midrule
+\texttt{InvalidChannel} & a channel outside 1--30, or no candidate left\\
+\texttt{SocketCreate} & \texttt{socket(AF\_BLUETOOTH, \ldots)} failed\\
+\texttt{Connect} & connect, poll or \texttt{SO\_ERROR} failed\\
+\texttt{NoProtocolReply} & reserved for a probe-specific failure\\
+\texttt{NoChannel} & every candidate failed; the message lists them\\
+\bottomrule
+\end{tabularx}
+\caption{\texttt{RfcommErrorCode}. The exception also carries an \texttt{errno}
+when the OS provided one.}
+\label{tab:rfcomm-errors}
+\end{table}
+
+\subsection{Socket mechanics}
+
+The transport is small enough to audit:
+
+\begin{itemize}
+  \item \texttt{socket(AF\_BLUETOOTH, SOCK\_STREAM | SOCK\_CLOEXEC,
+        BTPROTO\_RFCOMM)};
+  \item the address bytes are reversed into \texttt{sockaddr\_rc}, because
+        BlueZ stores them little-endian;
+  \item the socket is switched to non-blocking for the connect, then restored
+        to blocking for normal use;
+  \item reads use \texttt{poll()} with the caller's timeout; writes use
+        \texttt{send(..., MSG\_NOSIGNAL)};
+  \item \texttt{close()} is idempotent and calls \texttt{shutdown()} first so
+        that a blocked read wakes.
+\end{itemize}
+
+\subsection{When it does not work}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.8cm}X@{}}
+\toprule
+\textbf{Symptom} & \textbf{What to check}\\
+\midrule
+\texttt{NoChannel} & speaker on and not held by the phone; try an explicit channel\\
+\texttt{Connect} + \texttt{EACCES} & distro policy for RFCOMM sockets; run as a user allowed to use Bluetooth\\
+probe never answers & wrong channel, device busy, or a firmware that answers \texttt{ff 55}\\
+address rejected & exactly 17 characters, \texttt{AA:BB:CC:DD:EE:FF}\\
+link closes immediately & another host or the phone app owns the link\\
+\bottomrule
+\end{tabularx}
+\caption{Practical failures. The library reports them; it does not guess.}
+\label{tab:troubleshooting}
+\end{table}
+
+\section{Architecture and design}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3mm]
+\node[layer] (app) {application};
+\node[layer, below=of app] (core)
+  {\texttt{xboom\_core}\\ \scriptsize frame, atlas, classify, session, runner};
+\node[layer, below=of core, fill=white, draw=xbteal!70] (it)
+  {\texttt{ITransport} \\ \scriptsize four virtual functions};
+\node[layer, below=of it] (linux)
+  {\texttt{xboom\_platform\_linux}\\ \scriptsize RFCOMM over BlueZ};
+\draw[arrow] (app) -- (core);
+\draw[arrow] (core) -- (it);
+\draw[arrow] (it) -- (linux);
+\end{tikzpicture}
+\caption{Dependency direction. Arrows point down; the core never includes a
+platform header.}
+\label{fig:layers}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Header} & \textbf{Responsibility}\\
+\midrule
+\texttt{types.hpp} & bytes, byte views, clock, address\\
+\texttt{frame.hpp} & codec, incremental parser, keepalive\\
+\texttt{atlas.hpp} & command table, enums, policy, risk\\
+\texttt{classify.hpp} & structured classification\\
+\texttt{session.hpp} & passive protocol state\\
+\texttt{transport.hpp} & platform byte-stream contract\\
+\texttt{runner.hpp} & optional background I/O\\
+\bottomrule
+\end{tabularx}
+\caption{The core modules. There is deliberately no JSON, CLI, media or
+discovery module here.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Why the core has no I/O}
+
+Every design decision follows from testability. The frame codec does not know
+what a socket is, so a test can feed it an array. The session takes time as an
+argument, so a test can send a frame at $t=0$ and a keepalive at $t=3\,$s
+without sleeping. The transport is an interface, so the runner can be tested
+with a fake that injects bytes and records writes.
+
+\subsection{Error model}
+
+\begin{itemize}
+  \item \texttt{IoResult} carries \texttt{IoStatus} (\texttt{Ok},
+        \texttt{Timeout}, \texttt{Closed}, \texttt{Error}), a byte count and an
+        \texttt{errno}.
+  \item \texttt{RfcommError} carries a small code, a message and the OS error.
+  \item \texttt{build\_frame()} throws only for a payload longer than 255
+        bytes, a programmer error.
+  \item The parser and the session never throw on malformed input. Malformed
+        frames are returned or skipped according to the protocol rules.
+  \item The core never prints or logs. The application decides what an error
+        means to a user.
+\end{itemize}
+
+\subsection{What is intentionally absent}
+
+A CLI, a menu, JSON output, host media control, BlueZ discovery, btsnoop
+analysis, firmware upload, factory reset and Android/Apple transports are all
+outside this library. Some are application concerns; some are separate
+modules. Keeping them out is what lets the core stay dependency-free and
+testable without a speaker.
+
+\section{Cookbook}
+
+\subsection{Send a volume}
+
+\begin{lstlisting}[caption={Volume through the session.}, label={lst:cook-volume}]
+xboom::Session session;
+const xboom::Frame frame =
+    session.build_volume(15);
+const auto result =
+    transport.send_all(frame.raw);
+if (result.ok()) session.note_sent(frame);
+\end{lstlisting}
+
+\subsection{Send a lighting theme today}
+
+The typed builders are Stage 2. Until they exist, build the payload with the
+atlas in front of you. Theme 16 is Party:
+
+\begin{lstlisting}[caption={A lighting theme without a typed builder.}, label={lst:cook-theme}]
+const std::vector<xboom::Byte> payload = {
+    0x00,
+    static_cast<xboom::Byte>(
+        xboom::LightingTheme::Party)};
+const xboom::Frame theme =
+    session.build_command(0x49, payload);
+transport.send_all(theme.raw);
+session.note_sent(theme);
+\end{lstlisting}
+
+The first payload byte is the sub-type: \texttt{0} selects a theme,
+\texttt{3} is the beat/flicker control, \texttt{4} is My Style and \texttt{7}
+is Jellybean. Do not confuse this with the \texttt{0x69} mood command.
+
+\subsection{Query, then read the state}
+
+\begin{lstlisting}[caption={The connection query and a snapshot.}, label={lst:cook-query}]
+for (const auto& frame :
+     session.build_full_query())
+  transport.send_all(frame.raw);
+
+// later, after the replies arrive:
+const xboom::SessionState state =
+    session.snapshot();
+if (state.reported_volume)
+  std::cout << "volume "
+            << *state.reported_volume << '\n';
+if (state.firmware) {
+  std::cout << "firmware "
+            << int(state.firmware->first)
+            << '.'
+            << int(state.firmware->second)
+            << '\n';
+}
+\end{lstlisting}
+
+\subsection{Write your own transport}
+
+Implement four functions. Keep \texttt{close()} idempotent and make it wake a
+blocked read.
+
+\begin{lstlisting}[caption={The whole platform contract.}, label={lst:cook-transport}]
+class MyTransport final
+    : public xboom::ITransport {
+public:
+  xboom::IoResult send_all(
+      xboom::ByteSpan data) override;
+  xboom::IoResult receive_some(
+      xboom::MutableByteSpan buffer,
+      std::chrono::milliseconds timeout)
+      override;
+  void close() noexcept override;
+  bool is_open() const noexcept override;
+};
+\end{lstlisting}
+
+\subsection{Use the installed package}
+
+\begin{lstlisting}[style=shell, caption={Consuming the CMake package.}, label={lst:cook-cmake}]
+find_package(xboom CONFIG REQUIRED)
+target_link_libraries(my_app
+  PRIVATE xboom::core)
+# Linux only:
+target_link_libraries(my_app
+  PRIVATE xboom::platform_linux)
+\end{lstlisting}
+
+\section{Building and testing}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Requirement} & \textbf{Version used here}\\
+\midrule
+Compiler & g++ 16.2.1, C++17\\
+CMake & 4.4.4 or newer\\
+Ninja & 1.13.2\\
+BlueZ headers & 5.87 (optional)\\
+OS & Linux 7.2.11-arch1-1\\
+\bottomrule
+\end{tabularx}
+\caption{The toolchain this snapshot was verified with.}
+\label{tab:toolchain}
+\end{table}
+
+\begin{lstlisting}[style=shell, caption={Normal build and test.}, label={lst:build}]
+cmake -S . -B build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+ctest --test-dir build \
+  --output-on-failure
+\end{lstlisting}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.8cm}X@{}}
+\toprule
+\textbf{Option} & \textbf{Effect}\\
+\midrule
+\texttt{BUILD\_SHARED\_LIBS} & shared instead of static\\
+\texttt{XBOOM\_BUILD\_TESTS} & build \texttt{xboom\_tests}\\
+\texttt{XBOOM\_BUILD\_EXAMPLES} & build the Linux example\\
+\texttt{XBOOM\_PLATFORM\_LINUX} & build the BlueZ target\\
+\texttt{XBOOM\_SANITIZE} & ASan + UBSan\\
+\bottomrule
+\end{tabularx}
+\caption{CMake options. The BlueZ probe is cached; use a fresh build directory
+after installing the headers.}
+\label{tab:cmake-options}
+\end{table}
+
+\subsection{Test groups}
+
+The test binary has no filter. It runs one group per source file:
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}X@{}}
+\toprule
+\textbf{Group} & \textbf{Focus}\\
+\midrule
+\texttt{types} & address parsing and formatting\\
+\texttt{frame} & checksum, vectors, split reads, garbage\\
+\texttt{atlas} & 99-row count, policy, risk, enums\\
+\texttt{classify} & direction-aware labels and kinds\\
+\texttt{session} & learning, acks, keepalive, volume, query order\\
+\texttt{runner} & start/stop, fake transport, callbacks\\
+\texttt{rfcomm} & address plan, channel plan, probe\\
+\bottomrule
+\end{tabularx}
+\caption{The seven test groups in \texttt{xboom\_tests}.}
+\label{tab:test-groups}
+\end{table}
+
+\subsection{What was actually run}
+
+For this manual, on 31 October 2026:
+
+\begin{itemize}
+  \item normal Debug build, \texttt{ctest}: pass;
+  \item ASan + UBSan build, \texttt{ctest}: pass;
+  \item \texttt{clang-format --dry-run --Werror}: pass;
+  \item no hardware test. No frame was sent to a real speaker; the example was
+        compiled, not executed against a device.
+\end{itemize}
+
+The tree's \texttt{docs/VERIFICATION.md} records the earlier checks, including
+the shared-library and no-platform builds. When you change behaviour, add the
+new command and its result there rather than editing history.
+
+\section{Safety, unknowns and scope}
+
+\begin{warnbox}{Before you touch hardware}
+Firmware transfer and factory reset are not implemented and must not be added
+casually. A volume or lighting write is reversible; a firmware upload is not.
+State which checks ran and which did not. The default test suite must never
+need a speaker.
+\end{warnbox}
+
+\subsection{Accepted unknowns}
+
+These are documented, not modelled:
+
+\begin{itemize}
+  \item the field layout of the 38-byte EQ block;
+  \item the 101-byte and 16-byte capability blobs on \texttt{00/06} and
+        \texttt{00/08};
+  \item the full inbound map in the \texttt{g6.l.D/E/F} handlers;
+  \item model-byte learning in \texttt{k6.a.da} and \texttt{g6.l.J};
+  \item the visible effect of mood, colour, brightness, party strobe, candle,
+        karaoke and one-touch on the PL7;
+  \item firmware transfer and factory-reset behaviour.
+\end{itemize}
+
+The core keeps raw bytes where decoding is incomplete. Do not add a speculative
+field name to make a display look tidier.
+
+\subsection{Scope boundary}
+
+The project consumes the device-control surface only. Telemetry, analytics,
+crash reporting, advertising, accounts, cloud sync and every LG service
+endpoint are permanently excluded. Where the official app offers a feature only
+through an online service, use the offline equivalent or omit it. The client
+must not add network calls or phone-home behaviour.
+
+\section{Roadmap}
+\label{sec:roadmap}
+
+The following work is planned, not present in this snapshot. It is recorded
+here so the manual and the plan do not drift apart.
+
+\subsection{Stage 1: correctness}
+
+\begin{itemize}
+  \item Let the atlas row decide the outbound \texttt{FrameKind}; remove the
+        unconditional \texttt{0x02} and \texttt{0x03} overrides. This fixes the
+        \texttt{0x0C/0x02} misclassification.
+  \item Make \texttt{SessionRunner::running()} false when both threads have
+        exited; wake the timer on reader exit; guard restart against a joinable
+        thread.
+  \item Add regression tests for both.
+\end{itemize}
+
+\subsection{Stage 2: typed payload builders}
+
+Free functions in a new \texttt{builders.hpp}, one per command the app actually
+sends: lighting (theme, beat, My Style, Jellybean, mood, brightness, colour,
+party, candle), EQ, DJ, settings, sleep timer, one-touch, dual play, karaoke,
+dot, woofer, ultragear, healing and radio preset clear. Each builder resolves
+its channel through the atlas, validates its value range and returns a
+\texttt{Frame}. There will be no builder for firmware or factory reset; the raw
+\texttt{build\_command()} remains the escape hatch.
+
+\subsection{Stage 3: optional}
+
+An inbound-label fallback and a C++ btsnoop/H4 capture decoder as a separate
+library target. Neither belongs in the core.
+
+
+
+\appendix
+
+\section{Frame examples}
+
+Frames used in this manual. Where the checksum is omitted, the line is a
+prefix from a test rather than a complete wire frame.
+
+\begin{itemize}[leftmargin=0pt,label={},itemsep=0.2em]
+  \item \wire{41 54 00 0b 00 00} --- keepalive
+  \item \wire{41 54 00 0b 01 07 f8} --- keepalive reply
+  \item \wire{41 54 07 02 02 1e 0f d1} --- volume 15, state \texttt{1e}
+  \item \wire{41 54 07 49 02 00 10 ee} --- lighting theme 16 (Party)
+  \item \wire{41 54 07 69 02 01 03 fa} --- lighting mood 3 (Party)
+  \item \wire{41 54 07 1f 02 00 31} --- EQ preset select (no checksum)
+  \item \wire{41 54 07 67 01 00 ff} --- EQ status query
+  \item \wire{41 54 0d 14 02 01 1e} --- sleep timer 30 min (no checksum)
+  \item \wire{41 54 0d 5a 05 01 00 00 00 03} --- one-touch mode 3
+        (no checksum)
+\end{itemize}
+
+\section{File map}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Path} & \textbf{What it is}\\
+\midrule
+\texttt{include/xboom/} & public headers\\
+\texttt{src/} & core implementation\\
+\texttt{platform/linux/} & the only BlueZ code\\
+\texttt{tests/} & one dependency-free binary\\
+\texttt{examples/} & a minimal library sample\\
+\texttt{docs/} & architecture, API, protocol, porting, verification\\
+\texttt{CMakeLists.txt} & explicit source lists, no globbing\\
+\bottomrule
+\end{tabularx}
+\caption{The tree at a glance.}
+\label{tab:file-map}
+\end{table}
+
+\section{Glossary}
+
+\begin{description}[style=nextline,leftmargin=0pt]
+  \item[Major] The byte at offset 2. Selects a command namespace; also called
+        model or channel.
+  \item[Minor] The command byte at offset 3.
+  \item[Device major] The learned channel used for the main control commands;
+        default 7 on this app version.
+  \item[Fixed major] A channel the app hardcodes, such as \texttt{0x0D} for
+        settings.
+  \item[Atlas] The 99-row table of outbound commands, their payload shapes and
+        their evidence.
+  \item[Observed] Seen on the speaker or in a capture.
+  \item[Derived] Computed from observed bytes.
+  \item[Inferred] Reconstructed from the decompiled app.
+  \item[Keepalive] \texttt{41 54 00 0b 00 00}, sent every three seconds.
+  \item[App Connect] The \texttt{0x14} request the speaker sends; the client
+        answers with an ack carrying the peer MAC.
+  \item[SPP] Serial Port Profile, the Bluetooth profile that carries RFCOMM.
+\end{description}
+
+\clearpage
+\onecolumn
+
+\section{The complete atlas}
+\label{app:atlas}
+
+This is the outbound table from \texttt{prototype/xboom\_atlas.py}, copied on
+31 October 2026. \texttt{dev} means the learned device major; a hexadecimal
+value is a fixed channel. \texttt{obs.} means observed on the PL7 or in a
+capture; \texttt{static} means reconstructed from the decompiled app. The C++
+table in \texttt{src/atlas.cpp} is the one the library uses; this appendix is
+for reading, not for code generation.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{1.0cm}>{\raggedright\arraybackslash}p{3.2cm}p{1.0cm}>{\raggedright\arraybackslash}p{2.5cm}p{1.0cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+\textbf{cmd} & \textbf{name} & \textbf{major} & \textbf{feature} &
+\textbf{ev.} & \textbf{payload}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{cmd} & \textbf{name} & \textbf{major} & \textbf{feature} &
+\textbf{ev.} & \textbf{payload}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\scriptsize continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{0x0A} & \texttt{\detokenize{play}} & \texttt{dev} & playback & static & \texttt{\detokenize{}} \\
+\texttt{0x0B} & \texttt{\detokenize{pause}} & \texttt{dev} & playback & static & \texttt{\detokenize{}} \\
+\texttt{0x02} & \texttt{\detokenize{volume}} & \texttt{dev} & volume & obs. & \texttt{\detokenize{[state, level] or [state, level, extra]}} \\
+\texttt{0x2E} & \texttt{\detokenize{channel_volume}} & \texttt{dev} & volume & static & \texttt{\detokenize{[channel, level+50] or [level+50, channel]}} \\
+\texttt{0x15} & \texttt{\detokenize{file_list_request}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{[2, hi, lo] | [3, hi, lo] | [5, ...] | [7, hi, lo, pos_hi, pos_lo]}} \\
+\texttt{0x0F} & \texttt{\detokenize{media_nav_0f}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{}} \\
+\texttt{0x10} & \texttt{\detokenize{media_nav_10}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{}} \\
+\texttt{0x11} & \texttt{\detokenize{media_nav_11}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{}} \\
+\texttt{0x12} & \texttt{\detokenize{media_nav_12}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{}} \\
+\texttt{0x46} & \texttt{\detokenize{folder_select}} & \texttt{dev} & usb browser & static & \texttt{\detokenize{[0, index_hi, index_lo]}} \\
+\texttt{0x46} & \texttt{\detokenize{factory_reset}} & \texttt{dev} & factory reset & static & \texttt{\detokenize{[1, 0, 0]}} \\
+\texttt{0x1F} & \texttt{\detokenize{eq_bands}} & \texttt{dev} & equalizer & obs. & \texttt{\detokenize{[0, preset] | [1, b0, b1] | [1, b0, b1, b2] | [3, band, level]}} \\
+\texttt{0x5C} & \texttt{\detokenize{eq_enable_mask}} & \texttt{dev} & equalizer & static & \texttt{\detokenize{[0, bitmask]}} \\
+\texttt{0x67} & \texttt{\detokenize{eq_status_query}} & \texttt{dev} & equalizer & obs. & \texttt{\detokenize{variable}} \\
+\texttt{0x2B} & \texttt{\detokenize{dj_pad_toggle}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[pad, 1 << effect] | [pad, 0]}} \\
+\texttt{0x68} & \texttt{\detokenize{auto_dj}} & \texttt{dev} & auto-dj & static & \texttt{\detokenize{[1, mode] (0 off, 1 shuffle, 2 sequential)}} \\
+\texttt{0x6B} & \texttt{\detokenize{eq_preset_reset}} & \texttt{dev} & equalizer & static & \texttt{\detokenize{[2] (Eq.RESET)}} \\
+\texttt{0x70} & \texttt{\detokenize{user_eq}} & \texttt{dev} & equalizer & static & \texttt{\detokenize{4-byte edit or 69-byte preset blob}} \\
+\texttt{0x60} & \texttt{\detokenize{dj_cue}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[subtype, side] (0 move, 1 set; side 0 left, 1 right)}} \\
+\texttt{0x61} & \texttt{\detokenize{dj_toggle_61}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[0, 0|1]}} \\
+\texttt{0x63} & \texttt{\detokenize{dj_pad_params}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[pad, values...]}} \\
+\texttt{0x64} & \texttt{\detokenize{dj_jog}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[side, (angle>>8)|0x80, angle&0xff]}} \\
+\texttt{0x2A} & \texttt{\detokenize{dj_pad_effect}} & \texttt{dev} & dj mode & static & \texttt{\detokenize{[pad, e0, e1, e2, e3]}} \\
+\texttt{0x49} & \texttt{\detokenize{lighting_theme}} & \texttt{dev} & lighting & obs. & \texttt{\detokenize{[0, theme] | [3, on] | [4, speed, beat, bitmask...] | [7, speed, beat, colour]}} \\
+\texttt{0x6D} & \texttt{\detokenize{lighting_color}} & \texttt{dev} & lighting & static & \texttt{\detokenize{[mood, 4, set] | [mood, 3, level] | [mood, 1, MY_PICK=3, slot, r, g, b]}} \\
+\texttt{0x6E} & \texttt{\detokenize{party_strobe}} & \texttt{dev} & lighting & static & \texttt{\detokenize{[mood, 1, on]}} \\
+\texttt{0x73} & \texttt{\detokenize{candle_effect}} & \texttt{dev} & lighting & static & \texttt{\detokenize{[mood, 1, on]}} \\
+\texttt{0x74} & \texttt{\detokenize{stage_lighting}} & \texttt{dev} & lighting & static & \texttt{\detokenize{[subtype, value]}} \\
+\texttt{0x75} & \texttt{\detokenize{dot_animation}} & \texttt{dev} & dot animation & static & \texttt{\detokenize{[0, on] | [1, list_subtype, ...] | [4, playing]}} \\
+\texttt{0x76} & \texttt{\detokenize{woofer_lighting}} & \texttt{dev} & woofer lighting & static & \texttt{\detokenize{[subtype, ...] (7-byte edit form: [1, type, index, r, g, b, on])}} \\
+\texttt{0x71} & \texttt{\detokenize{ultragear_lighting}} & \texttt{dev} & ultragear & obs. & \texttt{\detokenize{[0, 1, 0, 1, r, g, b] | [0, 3, brightness]}} \\
+\texttt{0x7F} & \texttt{\detokenize{dot_rotate}} & \texttt{dev} & dot animation & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x69} & \texttt{\detokenize{mood}} & \texttt{dev} & sound mode & static & \texttt{\detokenize{[subtype, value]}} \\
+\texttt{0x47} & \texttt{\detokenize{healing_color}} & \texttt{0x0D} & healing therapy & static & \texttt{\detokenize{[1, 1, red, green, blue]}} \\
+\texttt{0x47} & \texttt{\detokenize{healing_query}} & \texttt{dev} & healing therapy & obs. & \texttt{\detokenize{}} \\
+\texttt{0x5A} & \texttt{\detokenize{one_touch_mode}} & \texttt{0x0D} & one-touch & static & \texttt{\detokenize{[0] | [1, a, b, c, mode]}} \\
+\texttt{0x7C} & \texttt{\detokenize{one_touch_failure}} & \texttt{dev} & one-touch & static & \texttt{\detokenize{[1]}} \\
+\texttt{0x3E} & \texttt{\detokenize{multi_jukebox}} & \texttt{dev} & multi jukebox & static & \texttt{\detokenize{[1, 0] | [3, 1, mode, -1, -1, -1] | [7, on] | [1, 4, n, ...]}} \\
+\texttt{0x48} & \texttt{\detokenize{dual_play}} & \texttt{dev} & dual play / twin mode & obs. & \texttt{\detokenize{[0, on] | [1, 1]}} \\
+\texttt{0x59} & \texttt{\detokenize{karaoke_vocal}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[0, effect]}} \\
+\texttt{0x4E} & \texttt{\detokenize{karaoke_pitch}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[level]}} \\
+\texttt{0x51} & \texttt{\detokenize{karaoke_voice_cancel}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x57} & \texttt{\detokenize{karaoke_mic_volume}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[level]}} \\
+\texttt{0x58} & \texttt{\detokenize{karaoke_echo}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[0|1|2]}} \\
+\texttt{0x79} & \texttt{\detokenize{karaoke_guitar_volume}} & \texttt{dev} & karaoke & static & \texttt{\detokenize{[level]}} \\
+\texttt{0x3A} & \texttt{\detokenize{preset_clear}} & \texttt{dev} & radio presets & static & \texttt{\detokenize{[1, 1]}} \\
+\texttt{0x14} & \texttt{\detokenize{sleep_timer}} & \texttt{0x0D} & sleep timer & static & \texttt{\detokenize{[1, minutes] | [0, 0]}} \\
+\texttt{0x0D} & \texttt{\detokenize{disconnect}} & \texttt{0x00} & connection & static & \texttt{\detokenize{[type, flag, mac0..mac5, tail]}} \\
+\texttt{0x14} & \texttt{\detokenize{app_connect_ack}} & \texttt{0x00} & connection & static & \texttt{\detokenize{[1, mac0..mac5]}} \\
+\texttt{0x0B} & \texttt{\detokenize{keepalive}} & \texttt{0x00} & connection & obs. & \texttt{\detokenize{}} \\
+\texttt{0x16} & \texttt{\detokenize{query}} & \texttt{0x00} & connection & obs. & \texttt{\detokenize{}} \\
+\texttt{0x10} & \texttt{\detokenize{list_long_10}} & \texttt{0x00} & usb browser & static & \texttt{\detokenize{[0, model, 0]}} \\
+\texttt{0x11} & \texttt{\detokenize{selection_long_11}} & \texttt{0x00} & usb browser & static & \texttt{\detokenize{4 bytes [0, ...]}} \\
+\texttt{0x03} & \texttt{\detokenize{state_query}} & \texttt{dev} & status & obs. & \texttt{\detokenize{}} \\
+\texttt{0x5E} & \texttt{\detokenize{query_5e}} & \texttt{dev} & status & obs. & \texttt{\detokenize{}} \\
+\texttt{0x04} & \texttt{\detokenize{probe_04}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x06} & \texttt{\detokenize{capabilities_long}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x08} & \texttt{\detokenize{capabilities}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x13} & \texttt{\detokenize{probe_13}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x15} & \texttt{\detokenize{probe_15}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x17} & \texttt{\detokenize{probe_17}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{[0f]}} \\
+\texttt{0x19} & \texttt{\detokenize{probe_19}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x20} & \texttt{\detokenize{peer_info}} & \texttt{0x00} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x0D} & \texttt{\detokenize{probe_0d}} & \texttt{0x0D} & handshake & obs. & \texttt{\detokenize{}} \\
+\texttt{0x00} & \texttt{\detokenize{info_00}} & \texttt{0x0C} & device info & obs. & \texttt{\detokenize{}} \\
+\texttt{0x01} & \texttt{\detokenize{device_info}} & \texttt{0x0C} & device info & obs. & \texttt{\detokenize{[page, 0x07]}} \\
+\texttt{0x06} & \texttt{\detokenize{beep_sound}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x08} & \texttt{\detokenize{device_08}} & \texttt{0x0D} & settings & obs. & \texttt{\detokenize{[00 01 00 11 30 32 02]}} \\
+\texttt{0x07} & \texttt{\detokenize{settings_toggle_07}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x09} & \texttt{\detokenize{drc}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x19} & \texttt{\detokenize{tv_remote}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x1A} & \texttt{\detokenize{av_sync}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[ms]}} \\
+\texttt{0x1C} & \texttt{\detokenize{auto_volume}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x1D} & \texttt{\detokenize{settings_toggle_1d}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x20} & \texttt{\detokenize{karaoke_query}} & \texttt{0x0D} & karaoke & static & \texttt{\detokenize{}} \\
+\texttt{0x28} & \texttt{\detokenize{user_eq_enable}} & \texttt{0x0D} & equalizer & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x2D} & \texttt{\detokenize{auto_power_management}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x2E} & \texttt{\detokenize{channel_volume_query}} & \texttt{0x0D} & volume & static & \texttt{\detokenize{}} \\
+\texttt{0x33} & \texttt{\detokenize{settings_toggle_33}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x34} & \texttt{\detokenize{headphone_gain}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x35} & \texttt{\detokenize{auto_power_on}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x36} & \texttt{\detokenize{settings_toggle_36}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x37} & \texttt{\detokenize{uac_2_0}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x39} & \texttt{\detokenize{aux_out_gain}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x48} & \texttt{\detokenize{audio_guidance}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x49} & \texttt{\detokenize{led_display}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0 auto|1 off|2 on]}} \\
+\texttt{0x4B} & \texttt{\detokenize{settings_toggle_4b}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x55} & \texttt{\detokenize{karaoke_query_55}} & \texttt{0x0D} & karaoke & static & \texttt{\detokenize{}} \\
+\texttt{0x5B} & \texttt{\detokenize{bt_auto_power_on}} & \texttt{0x0D} & settings & static & \texttt{\detokenize{[0 off|1 charging|2 always]}} \\
+\texttt{0x60} & \texttt{\detokenize{preset_sequence}} & \texttt{0x0D} & radio presets & static & \texttt{\detokenize{[0|1]}} \\
+\texttt{0x41} & \texttt{\detokenize{usb_stereo}} & \texttt{0x0D} & usb input & static & \texttt{\detokenize{[1 stereo|0 surround]}} \\
+\texttt{0x0A} & \texttt{\detokenize{usb_play_track}} & \texttt{0x41} & usb browser & static & \texttt{\detokenize{[index_hi, index_lo]}} \\
+\texttt{0x0B} & \texttt{\detokenize{usb_pause}} & \texttt{0x41} & usb browser & static & \texttt{\detokenize{}} \\
+\texttt{0x15} & \texttt{\detokenize{usb_file_list}} & \texttt{0x41} & usb browser & static & \texttt{\detokenize{[2, hi, lo] | [7, hi, lo, pos_hi, pos_lo]}} \\
+\texttt{0x2E} & \texttt{\detokenize{usb_channel_volume}} & \texttt{0x41} & usb browser & static & \texttt{\detokenize{[level+50, channel]}} \\
+\texttt{0x5A} & \texttt{\detokenize{usb_one_touch}} & \texttt{0x41} & usb browser & static & \texttt{\detokenize{[0]}} \\
+\texttt{0x00} & \texttt{\detokenize{firmware_data}} & \texttt{0x0E} & firmware & static & \texttt{\detokenize{[5, size...] header | [1, 1, 0, chunk] control | [seq, 1, 0]}} \\
+\texttt{0x00} & \texttt{\detokenize{firmware_last_request}} & \texttt{0x0E} & firmware & static & \texttt{\detokenize{[5, size...] + file size}} \\
+\texttt{0x02} & \texttt{\detokenize{cdn_progress_poll}} & \texttt{0x0C} & firmware & static & \texttt{\detokenize{[0]}} \\
+\end{longtable}
+}
+
+
+
+
+
+\section*{References}
+
+\begin{enumerate}[label={[\arabic*]}]
+  \item \texttt{prototype/PROTOCOL.md}: the full wire and command ledger.
+  \item \texttt{prototype/REPORT.md}: findings, limits and evidence index.
+  \item \texttt{prototype/PLAN.md}: decisions and closed unknowns.
+  \item \texttt{ccxxVersion/docs/PROTOCOL.md}: the C++ ledger.
+  \item \texttt{ccxxVersion/docs/API.md}: the public API and lifecycle.
+  \item \texttt{ccxxVersion/docs/ARCHITECTURE.md}: layers and ownership.
+  \item \texttt{ccxxVersion/docs/PORTING.md}: what was ported and what was not.
+  \item \texttt{ccxxVersion/docs/VERIFICATION.md}: commands actually run.
+\end{enumerate}
+
+\end{document}

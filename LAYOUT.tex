@@ -6,7 +6,7 @@
 
 Every project has exactly three repositories: source (with the license only), tests and documentation.
 
-\subsection*{src-lg-speaker-control (source, C++ only, no operating-system code)}
+\subsection*{src_LgSpeakerControl (source, C++ only, no operating-system code)}
 \begin{itemize}
   \item frame codec, command atlas, classifier, session, runner (\texttt{include/xboom}, \texttt{src});
   \item command payload builders and the settings catalogue (\texttt{commands.hpp});
@@ -15,16 +15,16 @@ Every project has exactly three repositories: source (with the license only), te
         (\texttt{c\_api.h}, \texttt{c\_api\_link.hpp}) that every platform binds.
 \end{itemize}
 
-\subsection*{src-linux-lg-speaker-control (source of the Linux platform, C++ only)}
+\subsection*{src_linux_LgSpeakerControl (source of the Linux platform, C++ only)}
 \begin{itemize}
   \item BlueZ RFCOMM transport (\texttt{rfcomm/});
   \item the connect shim (\texttt{native/xboom\_linux.cpp}) and the shared library \texttt{libxboom\_ffi.so};
   \item the core as the git submodule \texttt{core}.
 \end{itemize}
-Android and Windows will be \texttt{src-android-...} and \texttt{src-windows-...}: each supplies its transport and calls
+Android and Windows will be \texttt{src_android_...} and \texttt{src_windows_...}: each supplies its transport and calls
 \texttt{xboom::capi::attach\_link}; the core does not change.
 
-\subsection*{test-lg-speaker-control (tests and examples, not products)}
+\subsection*{test_LgSpeakerControl (tests and examples, not products)}
 \begin{itemize}
   \item \texttt{core/tests}: portable C++ suites; \texttt{linux/tests}: RFCOMM suite;
   \item \texttt{examples/linux\_connect.cpp}: command-line connection example;
@@ -32,7 +32,7 @@ Android and Windows will be \texttt{src-android-...} and \texttt{src-windows-...
   \item \texttt{examples/gtk-python}: the GTK front end over the C ABI, with its 84 tests.
 \end{itemize}
 
-\subsection*{doc-lg-speaker-control}
+\subsection*{doc_LgSpeakerControl}
 This repository: layout, history (\texttt{HISTORIA.tex}), the protocol and architecture documents of the core (\texttt{core/}) and the
 notes of the GTK front end (\texttt{linux/}).
 \end{document}

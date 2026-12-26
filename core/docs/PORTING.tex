@@ -1,0 +1,253 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Porting notes}\label{porting-notes}
+
+This tree is a focused core port of \texttt{../prototype}, not a line-by-line
+translation of the Python tools. The prototype remains the reference for the
+full analysis and for behavior that was not brought over.
+
+\subsection{Module mapping}\label{module-mapping}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Python prototype & C++ core & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{xboom\_proto.py} & \texttt{frame.hpp}, \texttt{classify.hpp} & ported; structured classification replaces \texttt{describe}/\texttt{fmt} \\
+\texttt{xboom\_atlas.py} & \texttt{atlas.hpp}, \texttt{src/atlas.cpp} & ported manually; all 99 outbound rows, inbound labels, enums, risk metadata \\
+\texttt{xboom\_session.py} & \texttt{session.hpp}, \texttt{runner.hpp} & split into a passive state machine and an optional background runner \\
+\texttt{xboom\_link.py} & \texttt{platform/linux/rfcomm.hpp/.cpp} & ported for Linux/BlueZ \\
+\texttt{xboom\_devices.py} & --- & not ported; device selection is application policy \\
+\texttt{xboom\_media.py} & --- & not ported; host media control is not speaker protocol \\
+\texttt{xboom\_capture.py} & --- & not ported; btsnoop analysis is a separate future module \\
+\texttt{xboom\_cli.py} & --- & not ported; no CLI in this tree \\
+\texttt{xboom.py} & --- & not ported; no menu in this tree \\
+\texttt{xboomctl.py} & --- & not ported; legacy CLI \\
+\texttt{tests/test\_xboom\_*.py} & \texttt{tests/*.cpp} & behavior ported for the core; runner tests use a fake transport \\
+\end{longtable}
+}
+
+\subsection{Intentional differences}\label{intentional-differences}
+
+\subsubsection{1. Session is passive by default}\label{1-session-is-passive-by-default}
+
+The Python \texttt{Session} owns a socket, threads and callbacks. The C++ \texttt{Session}
+owns protocol state only. Time is an argument, so the state machine is
+deterministic and testable.
+
+\texttt{SessionRunner} restores the convenience behavior for applications that want
+background I/O. It is optional; an application with its own event loop can use
+\texttt{Session} directly.
+
+\subsubsection{2. Bad checksums do not become state}\label{2-bad-checksums-do-not-become-state}
+
+Python parsed a frame and then learned from it even when \texttt{ok} was false. The
+C++ session returns bad frames to the caller but does not learn from them, count
+them for automatic actions or send an App Connect ack for them. This is a
+deliberate safety hardening. It is the one place where behavior differs from
+the prototype without a protocol reason.
+
+\subsubsection{3. Counters count successful sends}\label{3-counters-count-successful-sends}
+
+Python incremented \texttt{tx} before attempting a write. \texttt{Session::note\_sent()}
+increments after a successful transport send (called by the runner). A failed
+write is not counted. The difference is only visible in diagnostics.
+
+\subsubsection{4. No reconnect helper}\label{4-no-reconnect-helper}
+
+The prototype had a best-effort \texttt{Session.reconnect()}. It was never exercised
+on hardware. The C++ runner does not reconnect automatically; create a new
+transport and runner. This keeps lifecycle ownership explicit.
+
+\subsubsection{5. No monitor/history/dry-run}\label{5-no-monitorhistorydry-run}
+
+The prototype\textquotesingle s monitor flags, history deque and dry-run mode were CLI/menu
+concerns. The core returns frames to the caller; applications can keep their
+own history and decide how to display them. \texttt{send\_raw()} is available for
+experiments, but the core does not have a dry-run mode.
+
+\subsubsection{6. No human formatting}\label{6-no-human-formatting}
+
+\texttt{describe()}/\texttt{fmt()} produced CLI text. The C++ core exposes
+\texttt{FrameClassification}, atlas labels and raw payload bytes. Applications format
+their own output. This keeps the core free of locale, width and color policy.
+
+\subsubsection{7. Atlas data is compiled in}\label{7-atlas-data-is-compiled-in}
+
+\texttt{src/atlas.cpp} is a manually translated table, not generated at build time.
+This keeps the build free of Python and makes the data reviewable as C++. A
+test checks the row count, key rows, enum values, major policies and risk
+metadata. When the prototype atlas changes, update the C++ table deliberately
+and extend the tests.
+
+\subsection{Behavior preserved}\label{behavior-preserved}
+
+\begin{itemize}
+\tightlist
+\item
+  Frame layout and checksum.
+\item
+  Incremental parsing with resynchronization on \texttt{41\ 54}.
+\item
+  Keepalive bytes \texttt{41\ 54\ 00\ 0b\ 00\ 00}, first sent immediately by the runner.
+\item
+  App Connect ack payload \texttt{{[}01,\ mac0..mac5{]}}, rate-limited to 5 s by default.
+\item
+  State learning from \texttt{0x02}, \texttt{0x03}, \texttt{0x16}, \texttt{0x49}, \texttt{0x69}, \texttt{0x67}, \texttt{0x48}
+  and \texttt{0x1F}.
+\item
+  Volume range and learned volume readback.
+\item
+  Full connection query order (\texttt{build\_full\_query()}).
+\item
+  Major policy: device-major rows use the learned model; settings/sleep/USB/
+  controller/firmware rows use fixed majors.
+\item
+  Risky command metadata for \texttt{0x0E} and \texttt{0x46}.
+\item
+  Direction-aware labels and the keepalive-reply special case.
+\item
+  Linux channel order 1, 2, 4, 13, then 1..30; an explicit channel is trusted.
+\end{itemize}
+
+\subsection{Deliberately not implemented}\label{deliberately-not-implemented}
+
+\begin{itemize}
+\tightlist
+\item
+  firmware transfer and factory reset;
+\item
+  btsnoop/H4/L2CAP/RFCOMM capture parsing;
+\item
+  BlueZ device discovery (\texttt{bluetoothctl}), ranking and cache;
+\item
+  MPRIS/\texttt{playerctl} host media control;
+\item
+  CLI/menu/JSON/dry-run/prompts;
+\item
+  Android/Apple platform adapters;
+\item
+  a C ABI facade.
+\end{itemize}
+
+These are separate concerns. Add them as separate modules/targets; do not move
+them into \texttt{xboom\_core}.
+
+\subsection{Evidence and unknowns}\label{evidence-and-unknowns}
+
+The C++ docs keep the prototype\textquotesingle s evidence discipline:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{docs/PROTOCOL.md} marks observed, derived and inferred claims.
+\item
+  Raw unknown blocks stay raw: 38-byte EQ block, 101/16-byte capability blobs,
+  and the incomplete inbound map.
+\item
+  The core does not invent field names or payload meanings.
+\item
+  The PL7 hardware facts are copied from the prototype\textquotesingle s observed section; no
+  new hardware tests were run for this port.
+\end{itemize}
+
+\subsection{Verification}\label{verification}
+
+The C++ test suite covers the pure core behavior and the runner with a fake
+transport:
+
+\begin{itemize}
+\tightlist
+\item
+  frame vectors from the prototype tests and hardware observations;
+\item
+  split reads, garbage, bad checksums and maximum payload;
+\item
+  atlas row count, lookup by major policy, risk metadata and enum values;
+\item
+  direction-aware classification;
+\item
+  session learning, auth-ack rate limit, keepalive timing, volume clamp/step,
+  full query order and concurrent snapshots/builders;
+\item
+  runner start/stop, keepalive, auth ack, send counting and peer close;
+\item
+  Linux address parsing, channel plan and protocol probe.
+\end{itemize}
+
+Hardware tests were \textbf{not executed}. The example is intentionally read-only
+after the handshake and is not part of CTest. The exact commands and results
+from this port are recorded in \texttt{docs/VERIFICATION.md}.
+
+\end{document}

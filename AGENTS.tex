@@ -1,0 +1,393 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{doc\_LgSpeakerControl: documentation repository (split layout)}\label{doc_lgspeakercontrol-documentation-repository-split-layout}
+
+SPLIT LAYOUT. The original single repository (LG\_DECOMP, remote reapj\_lgSpeaker, submodule framework/xboom of
+src\_MatrixPlayer) was split into three independent sibling repositories without history. Old path -\textgreater{} new location:
+
+\begin{itemize}
+\tightlist
+\item
+  ccxxVersion/\{CMakeLists.txt,cmake,include,src,platform,.clang-format,.gitignore\},
+  gtkVersion/\{CMakeLists.txt,CMakePresets.json,native,xboom\_gtk,xboom-gtk,.clang-format\},
+  prototype/\{xboom*.py,xboom\}, .gitignore -\textgreater{} src\_LgSpeakerControl/ (same relative paths)
+\item
+  ccxxVersion/tests, ccxxVersion/examples, gtkVersion/tests, prototype/tests, and the two btsnoop captures that the
+  tests read (prototype/evidence/capture-ui-session-2026-10-24.btsnoop, capture-ui-actions-2026-10-24.btsnoop)
+  -\textgreater{} test\_LgSpeakerControl/ (same relative paths)
+\item
+  every .md/.tex, ccxxVersion/docs (incl. tracked LaTeX outputs), the rest of prototype/evidence/, .opencode/, this
+  AGENTS.md -\textgreater{} doc\_LgSpeakerControl/ (this repository, same relative paths)
+\item
+  The commands below were written for the single tree; now run them from src\_/test\_: build and test everything with
+  \texttt{cmake\ -S\ test\_LgSpeakerControl\ -B\ build\ -G\ Ninja\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}.
+\item
+  Changes to the program sources: in src\_ ccxxVersion/CMakeLists.txt the XBOOM\_BUILD\_TESTS / XBOOM\_BUILD\_EXAMPLES
+  options and their targets (xboom\_tests, xboom\_linux\_example) were removed; test\_ defines them with the same names.
+\item
+  The original had no LICENSE file; none was invented.
+\item
+  Historical paths (/home/nerio, ../rea, \textasciitilde/.config/opencode) inside the evidence records, ccxxVersion/docs/xboom-core.log
+  and the notes below describe the author\textquotesingle s machine at analysis time, not this split.
+\end{itemize}
+
+UPDATE 2026-12-26 (Minervarr refactor): src\_linux\_LgSpeakerControl no longer exists as a product. Its code is in
+test\_LgSpeakerControl/linux/ (native/, rfcomm/, CMakeLists.txt, tests/) and test\_ builds src\_LgSpeakerControl directly (no RLS\_LINUX\_DIR).
+How to use the library and how to connect it to Linux: USAGE\_AND\_LINUX.tex. Boundary of the essential repo: src\_LgSpeakerControl/ESSENCE.tex.
+
+Rules: always use \texttt{git\_wrapper} instead of plain \texttt{git}; documentation is written in .tex files.
+
+-\/-\/-\/- original AGENTS.md follows -\/-\/-\/-
+
+\section{LG\_DECOMP --- project statement}\label{lg_decomp--project-statement}
+
+Status: \textbf{decompilation closed 2026-10-31} · Python and C++ suites green ·
+GTK frontend added 2026-10-31.
+
+Read this file first. It is the entry point for every agent in this tree. The
+documents listed under "Read order" are authoritative for their own subjects.
+
+\subsection{What this project is}\label{what-this-project-is}
+
+Static analysis of the LG XBOOM Android app (\texttt{com.lge.media.lgxboom} 1.12.41)
+plus a clean-room client for the speaker\textquotesingle s Bluetooth SPP protocol.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Path & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{prototype/} & Python 3 client (\texttt{xboom}, \texttt{xboom\_cli.py}, menu), 99-row protocol atlas, btsnoop decoder, tests. \textbf{Protocol authority.} \\
+\texttt{ccxxVersion/} & Reusable C++17 core: frame codec, 99-row atlas, passive session state machine, Linux/BlueZ RFCOMM transport. Library only, no CLI. \\
+\texttt{gtkVersion/} & GTK 4/libadwaita Python frontend over \texttt{ccxxVersion} through a C ABI and ctypes. This is the only tree allowed to depend on PyGObject. \\
+\texttt{prototype/evidence/} & 78 append-only observation files in the original repository; here are all of them except the two HCI captures (\texttt{.btsnoop}), which live in test\_LgSpeakerControl/prototype/evidence/ because its tests read them. \\
+\texttt{prototype/work/} & Unmodified XAPK members and frozen JADX output. Read-only target data. \\
+\texttt{prototype/work/apktool/} & Decoded resources and manifest (apktool 3.0.3, \texttt{-\/-no-src}); dex copied, not decoded. \\
+\texttt{prototype/UI.md} & App UI map: activities, 87 destinations, layouts, flows and presentation. \\
+\texttt{.tools/} & Pinned toolchain: Node 24.18.0, JADX headless MCP 0.7.1 jar, jadx-cli 1.5.1, dex/capture helpers. \\
+\texttt{../rea/} & REA 6.7.0 checkout used for the analysis; its MCP server is registered in OpenCode. \\
+\end{longtable}
+}
+
+\subsection{Target}\label{target}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Item & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Bundle & \texttt{prototype/lg.xapk}, XAPK v2, SHA-256 \texttt{78c8fefd845ff4e1b040d72100fd13a68a5f1c746e1c22e1a7335a4358b0037c} \\
+App & \texttt{com.lge.media.lgxboom} 1.12.41 (versionCode 11241), min/target SDK 23/36 \\
+Base APK analysed & \texttt{prototype/work/com.lge.media.lgxboom.apk}, SHA-256 \texttt{0b600ac5eafebc260dfd92b80ae0391b1fa72ed7ff3a5f53f5bfee80bb8f573d} \\
+Speaker & LG-PL7 \texttt{54:15:89:22:C5:D9}, firmware reported 0.10.5 at capture \\
+\end{longtable}
+}
+
+\subsection{Current state (verified 2026-10-31)}\label{current-state-verified-2026-10-31}
+
+\begin{itemize}
+\tightlist
+\item
+  Python: 180 \texttt{unittest} tests pass; \texttt{py\_compile} clean.
+\item
+  UI resources decoded 2026-10-31 (apktool 3.0.3, \texttt{-\/-no-src}): 437 base
+  layouts plus 32 landscape layouts; see \texttt{prototype/UI.md}.
+\item
+  C++: fresh CMake/Ninja build, \texttt{ctest} 1/1 pass. The in-tree \texttt{build*/}
+  caches were created before this directory moved and refuse to reconfigure;
+  use a new build directory (see Commands).
+\item
+  Hardware-verified on the PL7: volume write and readback, EQ preset select,
+  settings \texttt{0x06}/\texttt{0x2D}, LED theme selection, Jellybean colour/beat and the
+  party beat/flicker frame (echo). Sleep-timer writes are accepted silently,
+  effect unverified. Host media control is verified through MPRIS.
+\item
+  Not verified: visible lighting result, mood, brightness, party strobe,
+  candle, karaoke, one-touch, USB channel \texttt{0x41}, firmware upload.
+\item
+  GTK frontend: Debug and Release builds of \texttt{libxboom\_ffi.so} via
+  \texttt{CMakePresets.json}; 84 offline Python tests pass in both profiles. The
+  default \texttt{release} profile is an optimised library with a simplified UI (no
+  monitor, atlas console or raw blocks); \texttt{-\/-debug}/\texttt{-\/-dev} restore the
+  developer surfaces. Read-only BlueZ discovery found and preselected the PL7
+  (\texttt{LG-PL7(D9)}, \texttt{54:15:89:22:C5:D9}) without connecting. The GUI was launched
+  without an SPP connection; active scanning and GUI-driven hardware tests were
+  not performed. See \texttt{gtkVersion/README.md}.
+\end{itemize}
+
+\subsection{Decompilation is closed}\label{decompilation-is-closed}
+
+The APK was decompiled for the device-control protocol only, and that work is
+finished. One narrow exception is recorded: on 2026-10-31 apktool decoded the
+resources with \texttt{-\/-no-src} to produce \texttt{prototype/UI.md}; no code was decoded. Do
+not run JADX, REA, apktool or baksmali against \texttt{lg.xapk} or the base APK again
+beyond that decoded resource tree. \texttt{prototype/work/jadx/} is frozen output;
+\texttt{prototype/evidence/} (this folder plus the two captures in test\_LgSpeakerControl) is the complete evidence set. Reopening requires an
+explicit decision from the user, recorded in \texttt{prototype/PLAN.md}. One narrow
+reopening is recorded there: device discovery/selection for the GTK frontend
+(2026-10-31), limited to the original app\textquotesingle s bonded/discovered-device filters,
+auto-connect choice and last-device preference.
+
+Accepted unknowns --- document them, do not reopen them:
+
+\begin{itemize}
+\tightlist
+\item
+  Inbound handlers \texttt{g6.l.D/E/F} are only partly mapped.
+\item
+  \texttt{g6.l.J} model learning (\texttt{k6.a.da()}) is not decompiled.
+\item
+  Five settings toggles have getters but no UI labels: \texttt{0x07}, \texttt{0x1D},
+  \texttt{0x33}, \texttt{0x36}, \texttt{0x4B}.
+\item
+  The 101-byte and 16-byte capability blobs (\texttt{00/06}, \texttt{00/08}) and the
+  38-byte EQ block (\texttt{0x67}) are captured but not field-mapped.
+\item
+  \texttt{libsupport.so} is unanalysed; see the scope boundary.
+\item
+  Signature identity is self-consistent, not authenticated against a known LG
+  key. Exported receivers were judged from the manifest only.
+\end{itemize}
+
+\subsection{Scope boundary --- offline first, no telemetry}\label{scope-boundary--offline-first-no-telemetry}
+
+Locked. The project consumes the device-control surface only.
+
+Permanently excluded: telemetry, analytics, crash reporting, advertising,
+accounts, cloud sync and every LG service endpoint. That covers Firebase
+Analytics/Messaging, Google Ads, \texttt{gscs.lge.com}, \texttt{acdnus.lge.com},
+\texttt{lgalamp.com}, \texttt{kr.m.lgaccount.com}, the multipart log upload
+(\texttt{appUniqueId}, \texttt{empMbrId}, \texttt{macAddress}) and \texttt{libsupport.so} /
+\texttt{getDecrypted}. Their static traces stay in \texttt{prototype/REPORT.md} as
+observations; no endpoint behaviour, key material, identifiers or payloads may
+be recovered.
+
+Where the official app offers a feature only through an online service, use the
+offline equivalent or omit the feature: firmware from a local file only (no
+CDN), sound presets from the shipped assets, host media through MPRIS/PipeWire,
+no account, no cloud playlist.
+
+\subsection{Rules}\label{rules}
+
+\begin{itemize}
+\tightlist
+\item
+  Evidence levels stay separate: observed (device or capture), derived
+  (computed from observed bytes), inferred (static reconstruction). Never
+  promote one to another.
+\item
+  \texttt{prototype/evidence/} is append-only. A corrected claim gets a new record.
+  Never edit, delete, repack or re-sign the XAPK, the APKs or the captures.
+\item
+  Static only unless a speaker is attached. No APK execution, no Frida, no
+  instrumentation. State which checks ran and which did not.
+\item
+  Firmware transfer and factory/reset never run on hardware without explicit
+  per-run approval. Firmware update can brick the speaker.
+\item
+  Python is stdlib-only in \texttt{prototype/}, no pip dependencies. \texttt{gtkVersion/} is
+  the deliberate exception: PyGObject/GTK4/libadwaita are system packages, not
+  pip, and no other tree may import them. C++ is standard library plus optional
+  BlueZ; no Python, CLI or JSON dependencies in the core.
+\item
+  Do not add telemetry, network calls or phone-home behaviour to the client.
+\end{itemize}
+
+\subsection{Read order}\label{read-order}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{prototype/REPORT.md} --- findings, limits, evidence index.
+\item
+  \texttt{prototype/PROTOCOL.md} --- wire format and claim ledger.
+\item
+  \texttt{prototype/UI.md} --- activities, navigation, screen catalog, presentation.
+\item
+  \texttt{prototype/PLAN.md} --- decisions, milestones, closed unknowns.
+\item
+  \texttt{prototype/AGENTS.md} --- tool layout and working rules.
+\item
+  \texttt{ccxxVersion/AGENTS.md} and \texttt{ccxxVersion/docs/} --- C++ port.
+\item
+  \texttt{gtkVersion/README.md} and \texttt{gtkVersion/AGENTS.md} --- GTK frontend, C ABI and
+  its safety rules.
+\end{enumerate}
+
+\subsection{Commands}\label{commands}
+
+Python, hardware-free:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ prototype}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ py\_compile xboom}\PreprocessorTok{*}\NormalTok{.py}
+\ExtensionTok{./xboom} \AttributeTok{{-}{-}dry{-}run}\NormalTok{ volume 15}
+\end{Highlighting}
+\end{Shaded}
+
+C++, using a fresh build directory because the in-tree caches predate the move:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ ccxxVersion}
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build/linux\_debug }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build/linux\_debug}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build/linux\_debug }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+GTK frontend, hardware-free:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ gtkVersion}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ debug   }\KeywordTok{\&\&} \FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ release }\KeywordTok{\&\&} \FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\VariableTok{XB\_PROFILE}\OperatorTok{=}\NormalTok{debug }\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}version}
+\ExtensionTok{./xboom{-}gtk}            \CommentTok{\# release profile: simple UI}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}dev}      \CommentTok{\# release build with the developer pages}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}debug}    \CommentTok{\# debug build and developer pages}
+\end{Highlighting}
+\end{Shaded}
+
+The GUI is a manual tool. Starting it does not connect until the Connect button
+is used; no hardware checks are part of the default test suite. \texttt{-\/-release}
+builds nothing by itself: it only selects the library tree the loader prefers.
+
+REA, only if analysis is explicitly reopened:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ LG\_DECOMP}
+\BuiltInTok{.}\NormalTok{ ./.tools/env.sh}
+\BuiltInTok{cd}\NormalTok{ prototype}
+\ExtensionTok{node}\NormalTok{ ../../rea/scripts/rea.mjs inspect{-}android{-}method }\DataTypeTok{\textbackslash{}}
+\NormalTok{  work/com.lge.media.lgxboom.apk g6.l D}
+\end{Highlighting}
+\end{Shaded}
+
+The returned Evidence envelope is the only thing that may be saved under
+\texttt{prototype/evidence/}, and only for an approved reopening.
+
+The MCP server in \texttt{\textasciitilde{}/.config/opencode/opencode.json} uses the same JADX jar and
+JDK; it was verified against this APK on 2026-10-31 (6464 classes). Readiness is
+not permission to reopen accepted unknowns.
+
+\end{document}

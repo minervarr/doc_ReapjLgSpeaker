@@ -1,0 +1,330 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{AGENTS.md --- xboom core}\label{agentsmd--xboom-core}
+
+\subsection{Mission}\label{mission}
+
+This tree is a reusable C++17 core for the LG XBOOM SPP protocol. It is not a
+CLI and must not acquire one. The deliverable is a small, readable library that
+another C++ application, an Android JNI layer or another native frontend can
+use without dragging in Python, a terminal UI or platform assumptions.
+
+\texttt{../prototype} is the reference for protocol facts and its APK decompilation is
+closed (2026-10-31). Do not edit \texttt{../prototype}, and do not re-derive the
+protocol here: this tree consumes the frozen facts and changes only for
+implementation or porting reasons. Do not add a Python build step, generator,
+test dependency or runtime dependency here.
+
+\subsection{Layout and boundaries}\label{layout-and-boundaries}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{include/xboom/} and \texttt{src/} are platform-free C++17. Standard library only:
+  no POSIX, BlueZ, Android, Apple or Windows headers, and no sockets, file
+  access, environment lookup, subprocesses or printing. Time enters through
+  \texttt{Clock::time\_point} arguments.
+\item
+  \texttt{platform/linux/} is the only Linux/BlueZ code and depends on the core, never
+  the reverse. Its public namespace is \texttt{xboom::platform::linux\_os}: GCC defines
+  a \texttt{linux} macro in GNU modes.
+\item
+  \texttt{tests/} is one dependency-free binary using the harness in \texttt{tests/test.hpp}.
+  \texttt{examples/linux\_connect.cpp} is a minimal library sample, not a product CLI.
+\item
+  No I/O on construction: \texttt{RfcommTransport::connect()}, \texttt{connect\_speaker()} and
+  \texttt{SessionRunner::start()} are the explicit boundaries.
+\item
+  Do not add a CLI, menu, argument parser, JSON serializer, host-media wrapper
+  or third-party test framework. Keep the zero-dependency test harness.
+\end{itemize}
+
+\subsection{Build and test}\label{build-and-test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  The test binary has no filter: \texttt{./build/xboom\_tests} runs all groups. To add a
+  test group, add its source to \texttt{CMakeLists.txt} if it is a new file, declare it
+  in \texttt{tests/test.hpp}, define it in \texttt{tests/test\_*.cpp}, and register it in
+  \texttt{tests/test\_main.cpp}.
+\item
+  \texttt{CMakeLists.txt} uses explicit source lists, no globbing or codegen. Add every
+  new core or platform source file there.
+\item
+  \texttt{xboom\_platform\_linux} is built only when the BlueZ headers compile. Without
+  them the platform target and example are skipped, and \texttt{tests/test\_rfcomm.cpp}
+  compiles its no-platform stub (\texttt{XBOOM\_HAVE\_PLATFORM\_LINUX} undefined). CMake
+  caches this probe, so use a fresh build dir after installing the headers.
+\item
+  Options (default): \texttt{XBOOM\_BUILD\_TESTS=ON}, \texttt{XBOOM\_BUILD\_EXAMPLES=ON},
+  \texttt{XBOOM\_PLATFORM\_LINUX=ON}, \texttt{BUILD\_SHARED\_LIBS=OFF}, \texttt{XBOOM\_SANITIZE=OFF}.
+  \texttt{XBOOM\_SANITIZE} adds ASan+UBSan, not TSan; TSan needs raw
+  \texttt{-fsanitize=thread} flags. See \texttt{docs/VERIFICATION.md} for exact commands.
+\item
+  Keep tests deterministic: use explicit \texttt{Clock::time\_point} values instead of
+  sleeps. Runner tests use a fake transport and bounded condition-variable
+  waits. CTest does not run the example.
+\end{itemize}
+
+\subsection{Protocol authority}\label{protocol-authority}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{docs/PROTOCOL.md} is the claim ledger. Keep observed, derived and inferred
+  claims separate. Never promote an inference because a payload "looks right".
+\item
+  \texttt{src/atlas.cpp} is the single outbound command table. Do not create a second
+  command-name list. The table is hand-translated and \texttt{tests/test\_atlas.cpp}
+  pins its 99-row count; update that test deliberately when the table changes.
+\item
+  \texttt{find\_outbound()} is channel-aware: \texttt{std::nullopt} selects the device-major
+  row and a byte selects that fixed major. The same command can have rows on
+  several channels; use \texttt{find\_outbound\_any()} only for labels.
+\item
+  The session learning rules mirror the prototype\textquotesingle s observed behavior. If you
+  change a rule, update \texttt{docs/PORTING.md} and add a test.
+\item
+  Unknown data stays raw. The 38-byte EQ block, the 101-byte and 16-byte
+  capability blobs and the \texttt{g6.l.D/E/F} inbound map are not decoded. Do not
+  invent field meanings.
+\item
+  Direction is a separate namespace. Inbound \texttt{0x0B} is a keepalive reply or a
+  pause request, not "pause"; inbound \texttt{0x14} is App Connect, not the sleep
+  timer. Use \texttt{classify()} and the inbound table.
+\end{itemize}
+
+\subsection{Session and threading contract}\label{session-and-threading-contract}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Session} is a passive, internally synchronized state machine. It never
+  sleeps, reads or writes; \texttt{ingest()} and \texttt{poll()} take time as an argument.
+\item
+  Bad-checksum frames are returned and counted in rx diagnostics, but never
+  affect learned protocol state or trigger an App Connect ack.
+\item
+  \texttt{SessionRunner} is optional. It owns one transport, reads in a background
+  thread, sends keepalives on a timer and serializes all writes. While it runs,
+  the reader owns the received stream; do not call \texttt{session().ingest()}.
+\item
+  \texttt{connect\_speaker()} returns probe bytes in \texttt{initial\_bytes} for a discovered
+  channel. Ingest them and send \texttt{automatic\_outbound} before \texttt{start()} (\texttt{send()}
+  works before start); otherwise the App Connect handshake is lost.
+\item
+  \texttt{SessionRunner::send()} rebuilds the frame from \texttt{model}, \texttt{cmd} and \texttt{payload}
+  and ignores \texttt{raw}. \texttt{send\_raw()} updates neither learned state nor counters.
+\item
+  \texttt{Session::note\_sent()} counts successful sends and learns \texttt{last\_volume} from
+  a valid \texttt{0x02}; the runner calls it after a successful transport send.
+\item
+  The only automatic sends are the keepalive (first immediately, then each
+  \texttt{keepalive\_interval}) and the App Connect ack, rate-limited by
+  \texttt{auth\_ack\_interval} (default 5 s; acking each repeat creates a tight loop).
+\item
+  \texttt{ITransport::close()} must be idempotent, thread-safe and wake a blocked
+  \texttt{receive\_some()}. \texttt{SessionRunner::stop()} is idempotent.
+\item
+  Callbacks run on runner threads. They must not throw, call \texttt{stop()} or destroy
+  the runner synchronously.
+\item
+  There is no automatic reconnect; create a new transport and runner after a
+  failure.
+\end{itemize}
+
+\subsection{Safety}\label{safety}
+
+\begin{itemize}
+\tightlist
+\item
+  Firmware transfer and factory/reset are not implemented. \texttt{risk\_of()} is
+  metadata; do not turn it into a sending API without a design decision.
+\item
+  No hardware commands in the default test suite. Running the example against a
+  real speaker is a separate manual action requiring the user\textquotesingle s approval.
+\item
+  Do not hardcode a speaker MAC in library code; the example uses a placeholder.
+\item
+  Preserve caller-selected addresses and bytes. The core does not redact or
+  normalize them beyond \texttt{BluetoothAddress} parsing.
+\end{itemize}
+
+\subsection{Style}\label{style}
+
+\begin{itemize}
+\tightlist
+\item
+  Types \texttt{PascalCase}; functions and variables \texttt{snake\_case}; private members
+  trailing underscore.
+\item
+  \texttt{enum\ class} for every enum; \texttt{std::optional} for absence; \texttt{std::variant}
+  only for genuine alternatives.
+\item
+  \texttt{ByteSpan}/\texttt{MutableByteSpan} are non-owning public byte views (C++17 has no
+  \texttt{std::span}). Document lifetime when it is not obvious.
+\item
+  \texttt{\#pragma\ once} for headers; macros only in the test harness and its platform
+  guards; no \texttt{using\ namespace} in headers.
+\item
+  Comments explain why and cite protocol evidence; do not narrate the code.
+\end{itemize}
+
+Formatting uses the repo \texttt{.clang-format} (LLVM, 2 spaces, 80 columns). It is
+not wired into CTest; run it before finishing:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{clang{-}format} \AttributeTok{{-}{-}dry{-}run} \AttributeTok{{-}{-}Werror}\NormalTok{ include/xboom/}\PreprocessorTok{*}\NormalTok{.hpp src/}\PreprocessorTok{*}\NormalTok{.cpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{  platform/linux/include/xboom/platform/linux/}\PreprocessorTok{*}\NormalTok{.hpp }\DataTypeTok{\textbackslash{}}
+\NormalTok{  platform/linux/src/}\PreprocessorTok{*}\NormalTok{.cpp tests/}\PreprocessorTok{*}\NormalTok{.hpp tests/}\PreprocessorTok{*}\NormalTok{.cpp examples/}\PreprocessorTok{*}\NormalTok{.cpp}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Adding a platform}\label{adding-a-platform}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Implement \texttt{ITransport} in a new \texttt{platform/\textless{}os\textgreater{}/}; keep OS headers out of the
+  public header where possible.
+\item
+  Honor the \texttt{close()} contract and return \texttt{Timeout}, \texttt{Closed} and \texttt{Error}
+  accurately.
+\item
+  Add an example only if it is a minimal library usage sample, not a product
+  CLI.
+\item
+  Document limitations and whether hardware tests ran.
+\end{enumerate}
+
+The BlueZ check in \texttt{CMakeLists.txt} is order-sensitive because
+\texttt{bluetooth/rfcomm.h} is not self-contained: include \texttt{\textless{}cstdint\textgreater{}},
+\texttt{\textless{}bluetooth/bluetooth.h\textgreater{}}, then \texttt{\textless{}bluetooth/rfcomm.h\textgreater{}}.
+
+\subsection{Documentation}\label{documentation}
+
+Update the relevant file when behavior changes:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{docs/ARCHITECTURE.md} --- layers, ownership, threading.
+\item
+  \texttt{docs/PROTOCOL.md} --- wire facts, evidence levels, unknowns.
+\item
+  \texttt{docs/API.md} --- public types and lifecycle.
+\item
+  \texttt{docs/PORTING.md} --- what was ported, what was intentionally left out.
+\item
+  \texttt{docs/VERIFICATION.md} --- commands actually run and their results.
+\item
+  \texttt{README.md} --- build and target overview.
+\end{itemize}
+
+State clearly which checks ran. "Not executed" is required for hardware tests.
+
+\end{document}

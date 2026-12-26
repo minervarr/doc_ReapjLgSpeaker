@@ -1,0 +1,427 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{API}\label{api}
+
+All public headers are under \texttt{include/xboom/} and use the \texttt{xboom} namespace.
+The Linux platform headers use \texttt{xboom::platform::linux\_os}. The \texttt{\_os} suffix is
+deliberate: GCC defines a \texttt{linux} macro in GNU extension modes, and consumers
+must be able to include the header without a preprocessor collision.
+
+\subsection{Byte views}\label{byte-views}
+
+C++17 has no \texttt{std::span}. \texttt{ByteSpan} and \texttt{MutableByteSpan} are tiny non-owning
+views:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Byte}\OperatorTok{\textgreater{}}\NormalTok{ payload }\OperatorTok{=} \OperatorTok{\{}\BaseNTok{0x1E}\OperatorTok{,} \BaseNTok{0x0F}\OperatorTok{\};}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{ByteSpan span}\OperatorTok{(}\NormalTok{payload}\OperatorTok{);}        \CommentTok{// valid while payload lives}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{ByteSpan empty}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+They are accepted by value and never retain ownership.
+
+\subsection{Frames}\label{frames}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/frame.hpp"}
+
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Byte}\OperatorTok{\textgreater{}}\NormalTok{ raw }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{build\_frame}\OperatorTok{(}\BaseNTok{0x07}\OperatorTok{,} \BaseNTok{0x02}\OperatorTok{,}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{ByteSpan}\OperatorTok{(}\NormalTok{payload}\OperatorTok{));}
+\CommentTok{// 41 54 07 02 02 1e 0f d1}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{ParseResult parsed }\OperatorTok{=}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{parse\_stream}\OperatorTok{(}\NormalTok{xboom}\OperatorTok{::}\NormalTok{ByteSpan}\OperatorTok{(}\NormalTok{raw}\OperatorTok{));}
+\ControlFlowTok{if} \OperatorTok{(!}\NormalTok{parsed}\OperatorTok{.}\NormalTok{frames}\OperatorTok{.}\NormalTok{empty}\OperatorTok{())} \OperatorTok{\{}
+  \AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\&}\NormalTok{ frame }\OperatorTok{=}\NormalTok{ parsed}\OperatorTok{.}\NormalTok{frames}\OperatorTok{[}\DecValTok{0}\OperatorTok{];}
+  \ControlFlowTok{if} \OperatorTok{(}\NormalTok{frame}\OperatorTok{.}\NormalTok{checksum\_ok}\OperatorTok{)} \OperatorTok{\{}
+    \CommentTok{// frame.model, frame.cmd, frame.payload, frame.raw}
+  \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{build\_frame()} throws \texttt{std::invalid\_argument} when the payload is longer than
+255 bytes. \texttt{parse\_stream()} and \texttt{FrameParser} never throw on malformed input.
+
+For a socket loop, keep one parser:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{FrameParser parser}\OperatorTok{;}
+\ControlFlowTok{for} \OperatorTok{(;;)} \OperatorTok{\{}
+  \BuiltInTok{std::}\NormalTok{size\_t n }\OperatorTok{=}\NormalTok{ read\_some}\OperatorTok{(}\NormalTok{buffer}\OperatorTok{);}
+  \ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\&}\NormalTok{ frame }\OperatorTok{:}\NormalTok{ parser}\OperatorTok{.}\NormalTok{feed}\OperatorTok{(\{}\NormalTok{buffer}\OperatorTok{,}\NormalTok{ n}\OperatorTok{\}))} \OperatorTok{\{}
+    \CommentTok{// ...}
+  \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+The parser keeps an incomplete frame for the next call. \texttt{parser.buffered()}
+exposes the tail.
+
+\subsection{Atlas}\label{atlas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/atlas.hpp"}
+
+\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{CommandInfo}\OperatorTok{*}\NormalTok{ volume }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{find\_outbound}\OperatorTok{(}\BaseNTok{0x02}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{nullopt}\OperatorTok{);} \CommentTok{// device{-}major}
+\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{CommandInfo}\OperatorTok{*}\NormalTok{ sleep }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{find\_outbound}\OperatorTok{(}\BaseNTok{0x14}\OperatorTok{,} \BaseNTok{0x0D}\OperatorTok{);}          \CommentTok{// fixed major 0x0D}
+\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{CommandInfo}\OperatorTok{*}\NormalTok{ keepalive }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{find\_outbound}\OperatorTok{(}\BaseNTok{0x0B}\OperatorTok{,} \BaseNTok{0x00}\OperatorTok{);}
+
+\ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{CommandInfo}\OperatorTok{\&}\NormalTok{ command }\OperatorTok{:}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{outbound\_commands}\OperatorTok{())} \OperatorTok{\{}
+  \CommentTok{// command.cmd, name, payload, feature, source, evidence}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{std::nullopt} means "device-major row"; a byte means "fixed-major row". This
+is necessary because the same command byte can exist on several channels.
+
+\texttt{xboom::risk\_of(cmd,\ payload)} reports firmware/factory-reset risk. It is
+metadata, not a sending API.
+
+Generic builders use the atlas policy explicitly:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// LED theme: 0x49 [00, theme]}
+\BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Byte}\OperatorTok{\textgreater{}}\NormalTok{ payload }\OperatorTok{=} \OperatorTok{\{}
+    \BaseNTok{0x00}\OperatorTok{,} \KeywordTok{static\_cast}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Byte}\OperatorTok{\textgreater{}(}\NormalTok{xboom}\OperatorTok{::}\NormalTok{LightingTheme}\OperatorTok{::}\NormalTok{Party}\OperatorTok{)\};}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{Frame theme }\OperatorTok{=}\NormalTok{ session}\OperatorTok{.}\NormalTok{build\_command}\OperatorTok{(}\BaseNTok{0x49}\OperatorTok{,}\NormalTok{ payload}\OperatorTok{);}
+
+\CommentTok{// Settings channel: 0x0D / 0x06 [on]}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{Frame beep }\OperatorTok{=}\NormalTok{ session}\OperatorTok{.}\NormalTok{build\_command}\OperatorTok{(}\BaseNTok{0x06}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Byte}\OperatorTok{\textgreater{}\{}\BaseNTok{0x01}\OperatorTok{\},}
+                                          \BaseNTok{0x0D}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Classification}\label{classification}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/classify.hpp"}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{FrameClassification info }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{classify}\OperatorTok{(}\NormalTok{frame}\OperatorTok{,}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Direction}\OperatorTok{::}\NormalTok{Inbound}\OperatorTok{);}
+\CommentTok{// info.kind, info.label, info.subtype}
+\end{Highlighting}
+\end{Shaded}
+
+The classifier is direction-aware and returns data, not formatted text.
+Applications format their own logs or UI labels.
+
+\subsection{Session}\label{session}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/session.hpp"}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{SessionConfig config}\OperatorTok{;}
+\NormalTok{config}\OperatorTok{.}\NormalTok{model }\OperatorTok{=} \BaseNTok{0x07}\OperatorTok{;}
+\NormalTok{config}\OperatorTok{.}\NormalTok{volume\_state }\OperatorTok{=} \BaseNTok{0x1E}\OperatorTok{;}
+\NormalTok{config}\OperatorTok{.}\NormalTok{volume\_max }\OperatorTok{=} \DecValTok{30}\OperatorTok{;}
+\NormalTok{config}\OperatorTok{.}\NormalTok{keepalive\_interval }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{chrono::seconds}\OperatorTok{(}\DecValTok{3}\OperatorTok{);}
+\NormalTok{config}\OperatorTok{.}\NormalTok{auth\_ack\_interval }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{chrono::seconds}\OperatorTok{(}\DecValTok{5}\OperatorTok{);}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{Session session}\OperatorTok{(}\NormalTok{config}\OperatorTok{);}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{Frame volume }\OperatorTok{=}\NormalTok{ session}\OperatorTok{.}\NormalTok{build\_volume}\OperatorTok{(}\DecValTok{15}\OperatorTok{);}
+\CommentTok{// send volume.raw through your transport}
+\NormalTok{session}\OperatorTok{.}\NormalTok{note\_sent}\OperatorTok{(}\NormalTok{volume}\OperatorTok{);}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{IngestResult result }\OperatorTok{=}
+\NormalTok{    session}\OperatorTok{.}\NormalTok{ingest}\OperatorTok{(}\NormalTok{received\_bytes}\OperatorTok{,}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Clock}\OperatorTok{::}\NormalTok{now}\OperatorTok{());}
+\ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\&}\NormalTok{ frame }\OperatorTok{:}\NormalTok{ result}\OperatorTok{.}\NormalTok{frames}\OperatorTok{)} \OperatorTok{\{}
+  \CommentTok{// parsed frames, including bad checksums}
+\OperatorTok{\}}
+\ControlFlowTok{for} \OperatorTok{(}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\&}\NormalTok{ ack }\OperatorTok{:}\NormalTok{ result}\OperatorTok{.}\NormalTok{automatic\_outbound}\OperatorTok{)} \OperatorTok{\{}
+  \CommentTok{// send the App Connect ack if present}
+\OperatorTok{\}}
+
+\BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\textgreater{}}\NormalTok{ keepalive }\OperatorTok{=}\NormalTok{ session}\OperatorTok{.}\NormalTok{poll}\OperatorTok{(}\NormalTok{xboom}\OperatorTok{::}\NormalTok{Clock}\OperatorTok{::}\NormalTok{now}\OperatorTok{());}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Contract}\label{contract}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Session} performs no I/O and never sleeps.
+\item
+  All public methods are thread-safe.
+\item
+  The first \texttt{poll()} returns a keepalive immediately; later calls respect
+  \texttt{keepalive\_interval}.
+\item
+  \texttt{ingest()} returns an auth ack at most once per \texttt{auth\_ack\_interval}.
+\item
+  Bad-checksum frames are returned but do not change state and do not trigger an
+  ack.
+\item
+  \texttt{note\_sent()} increments \texttt{tx\_count} and learns \texttt{last\_volume} from a valid
+  \texttt{0x02} frame.
+\item
+  \texttt{next\_volume\_step()} returns \texttt{std::nullopt} until the model has reported a
+  level. Do not invent one.
+\item
+  \texttt{snapshot()} returns a copy of \texttt{SessionState} with all learned fields and raw
+  blocks.
+\end{itemize}
+
+Config validation: \texttt{volume\_max} must be 1..255; intervals must not be negative.
+Invalid config throws \texttt{std::invalid\_argument}.
+
+\subsection{Transport}\label{transport}
+
+Implement this to add a platform:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ ITransport }\OperatorTok{\{}
+\KeywordTok{public}\OperatorTok{:}
+  \KeywordTok{virtual}\NormalTok{ IoResult send\_all}\OperatorTok{(}\NormalTok{ByteSpan data}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+  \KeywordTok{virtual}\NormalTok{ IoResult receive\_some}\OperatorTok{(}\NormalTok{MutableByteSpan buffer}\OperatorTok{,}
+                                \BuiltInTok{std::}\NormalTok{chrono::milliseconds timeout}\OperatorTok{)} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+  \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ close}\OperatorTok{()} \KeywordTok{noexcept} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+  \KeywordTok{virtual} \DataTypeTok{bool}\NormalTok{ is\_open}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{receive\_some()} returns:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Ok} with \texttt{bytes\ \textgreater{}\ 0} when data arrived;
+\item
+  \texttt{Timeout} when nothing arrived before the deadline;
+\item
+  \texttt{Closed} at end of stream;
+\item
+  \texttt{Error} with \texttt{system\_error} set.
+\end{itemize}
+
+\texttt{close()} must be idempotent, safe from another thread and must wake a blocked
+\texttt{receive\_some()}.
+
+\subsection{Runner}\label{runner}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/runner.hpp"}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{RunnerCallbacks callbacks}\OperatorTok{;}
+\NormalTok{callbacks}\OperatorTok{.}\NormalTok{on\_frame }\OperatorTok{=} \OperatorTok{[](}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Frame}\OperatorTok{\&}\NormalTok{ frame}\OperatorTok{)} \OperatorTok{\{} \CommentTok{/* ... */} \OperatorTok{\};}
+\NormalTok{callbacks}\OperatorTok{.}\NormalTok{on\_closed }\OperatorTok{=} \OperatorTok{[]} \OperatorTok{\{} \CommentTok{/* peer closed */} \OperatorTok{\};}
+\NormalTok{callbacks}\OperatorTok{.}\NormalTok{on\_error }\OperatorTok{=} \OperatorTok{[](}\AttributeTok{const}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{IoResult}\OperatorTok{\&}\NormalTok{ error}\OperatorTok{)} \OperatorTok{\{} \CommentTok{/* ... */} \OperatorTok{\};}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{SessionRunner runner}\OperatorTok{(}\BuiltInTok{std::}\NormalTok{move}\OperatorTok{(}\NormalTok{transport}\OperatorTok{),}\NormalTok{ config}\OperatorTok{,}\NormalTok{ callbacks}\OperatorTok{);}
+\NormalTok{runner}\OperatorTok{.}\NormalTok{start}\OperatorTok{();}
+
+\NormalTok{runner}\OperatorTok{.}\NormalTok{send}\OperatorTok{(}\NormalTok{runner}\OperatorTok{.}\NormalTok{session}\OperatorTok{().}\NormalTok{build\_volume}\OperatorTok{(}\DecValTok{15}\OperatorTok{));}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{SessionState state }\OperatorTok{=}\NormalTok{ runner}\OperatorTok{.}\NormalTok{snapshot}\OperatorTok{();}
+
+\NormalTok{runner}\OperatorTok{.}\NormalTok{stop}\OperatorTok{();}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{start()} requires an open transport.
+\item
+  While the runner is started, the reader owns the received byte stream. Do not
+  call \texttt{session().ingest()} manually; use \texttt{snapshot()} for reads and \texttt{send()}
+  for writes. Feed probe bytes before \texttt{start()}.
+\item
+  \texttt{send()} serializes writes and counts tx on success. It is allowed before
+  \texttt{start()}, which is useful for sending an App Connect ack parsed from the
+  connection probe.
+\item
+  \texttt{send\_raw()} sends exact bytes and does not update learned state or counters.
+\item
+  \texttt{stop()} is idempotent, closes the transport and joins both threads.
+\item
+  Callbacks run on runner threads. Do not call \texttt{stop()} or destroy the runner
+  synchronously from a callback.
+\item
+  \texttt{on\_closed} is emitted at most once when the peer closes the link. A local
+  \texttt{stop()} does not emit it.
+\item
+  There is no automatic reconnect. Create a new transport and runner.
+\item
+  \texttt{SessionRunner::send()} rebuilds the frame from \texttt{model}, \texttt{cmd} and \texttt{payload};
+  it does not use \texttt{frame.raw}.
+\end{itemize}
+
+\subsection{Linux platform}\label{linux-platform}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{"xboom/platform/linux/rfcomm.hpp"}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{platform}\OperatorTok{::}\NormalTok{linux\_os}\OperatorTok{::}\NormalTok{ConnectOptions options}\OperatorTok{;}
+\NormalTok{options}\OperatorTok{.}\NormalTok{address }\OperatorTok{=} \OperatorTok{*}\NormalTok{xboom}\OperatorTok{::}\NormalTok{BluetoothAddress}\OperatorTok{::}\NormalTok{parse}\OperatorTok{(}\StringTok{"AA:BB:CC:DD:EE:FF"}\OperatorTok{);}
+\NormalTok{options}\OperatorTok{.}\NormalTok{connect\_timeout }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{chrono::seconds}\OperatorTok{(}\DecValTok{8}\OperatorTok{);}
+\NormalTok{options}\OperatorTok{.}\NormalTok{probe\_timeout }\OperatorTok{=} \BuiltInTok{std::}\NormalTok{chrono::milliseconds}\OperatorTok{(}\DecValTok{1500}\OperatorTok{);}
+
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{platform}\OperatorTok{::}\NormalTok{linux\_os}\OperatorTok{::}\NormalTok{ConnectedSpeaker speaker }\OperatorTok{=}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{platform}\OperatorTok{::}\NormalTok{linux\_os}\OperatorTok{::}\NormalTok{connect\_speaker}\OperatorTok{(}\NormalTok{options}\OperatorTok{);}
+
+\CommentTok{// Feed probe bytes to the session before starting the runner.}
+\NormalTok{xboom}\OperatorTok{::}\NormalTok{IngestResult handshake }\OperatorTok{=}\NormalTok{ runner}\OperatorTok{.}\NormalTok{session}\OperatorTok{().}\NormalTok{ingest}\OperatorTok{(}
+\NormalTok{    xboom}\OperatorTok{::}\NormalTok{ByteSpan}\OperatorTok{(}\NormalTok{speaker}\OperatorTok{.}\NormalTok{initial\_bytes}\OperatorTok{),}\NormalTok{ xboom}\OperatorTok{::}\NormalTok{Clock}\OperatorTok{::}\NormalTok{now}\OperatorTok{());}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{channel\_plan()} returns the exact order \texttt{connect\_speaker()} will try.
+\item
+  An explicit \texttt{options.channel} is trusted without a probe and yields empty
+  \texttt{initial\_bytes}.
+\item
+  Otherwise each channel must answer the keepalive with a valid frame.
+\item
+  \texttt{RfcommError} carries a code, a message and \texttt{errno}.
+\item
+  \texttt{RfcommTransport} uses \texttt{poll()} for reads and restores blocking mode after a
+  nonblocking connect.
+\end{itemize}
+
+\subsection{CMake}\label{cmake}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{find\_package}\NormalTok{(xboom }\OtherTok{CONFIG} \OtherTok{REQUIRED}\NormalTok{)}
+\KeywordTok{target\_link\_libraries}\NormalTok{(}\BaseNTok{my\_app} \OtherTok{PRIVATE} \BaseNTok{xboom::core}\NormalTok{)}
+\CommentTok{\# Linux only:}
+\KeywordTok{target\_link\_libraries}\NormalTok{(}\BaseNTok{my\_app} \OtherTok{PRIVATE} \BaseNTok{xboom::platform\_linux}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The package requires \texttt{Threads}. No other dependency is exported.
+
+\subsection{ABI and ownership}\label{abi-and-ownership}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Frame}, \texttt{SessionState} and the atlas rows are value types / static data.
+\item
+  \texttt{Session} and \texttt{SessionRunner} are non-copyable and non-movable.
+\item
+  \texttt{SessionRunner} owns its transport (\texttt{std::unique\_ptr}).
+\item
+  \texttt{RfcommTransport} owns its file descriptor and closes it in the destructor.
+\item
+  \texttt{BluetoothAddress} is a value type with no BlueZ dependency.
+\item
+  A C ABI facade is not implemented yet; add it as a separate target when a
+  non-C++ consumer needs one.
+\end{itemize}
+
+\end{document}

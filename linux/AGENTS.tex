@@ -1,0 +1,276 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{AGENTS.md --- GTK frontend}\label{agentsmd--gtk-frontend}
+
+\subsection{Mission}\label{mission}
+
+This tree is the presentation layer for the LG XBOOM SPP client: a GTK 4 /
+libadwaita Python application over the C++17 core in \texttt{../ccxxVersion/}. It is
+not a second protocol implementation and not a CLI.
+
+The C++ core owns the frame codec, the single 99-row atlas, classification,
+session state, the runner and BlueZ RFCOMM. Python owns the GUI, ctypes
+marshalling and a small set of payload builders.
+
+\subsection{Boundaries}\label{boundaries}
+
+\begin{itemize}
+\tightlist
+\item
+  Do not add protocol tables here. \texttt{../ccxxVersion/src/atlas.cpp} is the only
+  outbound command table; \texttt{../prototype/} is the protocol authority.
+\item
+  Payload builders in \texttt{xboom\_gtk/commands.py} are byte-exact ports of frozen
+  prototype actions. Every builder needs an exact-frame test and a docstring
+  naming the command shape. Do not guess an unknown field.
+\item
+  Do not edit \texttt{../prototype/}, \texttt{../ccxxVersion/} or any evidence record from
+  this tree. If the C ABI needs a core change, stop and ask; the core has its
+  own rules.
+\item
+  Python dependencies: standard library plus PyGObject/GTK/libadwaita. No pip,
+  no JSON-RPC bridge, no network client. The GTK app is the deliberate
+  exception to the prototype\textquotesingle s stdlib-only rule.
+\item
+  No telemetry, analytics, accounts, cloud sync, host-media integration or
+  background daemon.
+\end{itemize}
+
+\subsection{Device discovery}\label{device-discovery}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{devices.py} mirrors the original app\textquotesingle s target list: bonded/discovered
+  devices whose name starts with \texttt{LG\ }, \texttt{LG-}, \texttt{A501} or \texttt{xboom}, plus the
+  last-address preference in \texttt{BTControllerService.X}. It cites the narrow
+  reopening Evidence in \texttt{../prototype/PLAN.md}.
+\item
+  Startup discovery is read-only (\texttt{bluetoothctl\ show}, \texttt{devices}, \texttt{info}).
+  Classic discovery (\texttt{Scan\ 8\ s}) is user-initiated only.
+\item
+  Never pair, trust, block or auto-connect. Pairing belongs to BlueZ
+  (\texttt{bluetoothctl}/Blueman). Pressing Connect is the only link action.
+\item
+  Keep parsing in pure functions with synthetic \texttt{bluetoothctl} fixtures; tests
+  must not require an adapter or a speaker.
+\end{itemize}
+
+\subsection{Layout}\label{layout}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{native/xboom\_ffi.\{h,cpp\}} --- C ABI, opaque client, event queue, logging
+  transport. Fixed-layout structs are mirrored in \texttt{xboom\_gtk/ffi.py}.
+\item
+  \texttt{xboom\_gtk/profile.py} --- build profile, launcher flags and library lookup
+  order. The single source of \texttt{window.dev}.
+\item
+  \texttt{xboom\_gtk/ffi.py} --- ctypes definitions and library loading. Keep field order
+  and types identical to the C header.
+\item
+  \texttt{xboom\_gtk/client.py} --- blocking connect, event drain, snapshot and sends.
+\item
+  \texttt{xboom\_gtk/devices.py} --- BlueZ discovery, target-name filtering, ranking and
+  last-address preference. Read-only \texttt{bluetoothctl} only; never pairs, trusts
+  or connects.
+\item
+  \texttt{xboom\_gtk/protocol.py} --- atlas enumeration, frame preview, risk checks.
+\item
+  \texttt{xboom\_gtk/commands.py} --- device-changing payloads.
+\item
+  \texttt{xboom\_gtk/state.py} --- immutable \texttt{SessionState} view.
+\item
+  \texttt{xboom\_gtk/window.py} --- connection lifecycle, GTK event pump, sends.
+\item
+  \texttt{xboom\_gtk/pages/} --- one page per module.
+\item
+  \texttt{tests/} --- offline \texttt{unittest} suite; no speaker, no sockets.
+\end{itemize}
+
+\subsection{Build and test}\label{build-and-test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ gtkVersion}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ debug   }\KeywordTok{\&\&} \FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ debug}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ release }\KeywordTok{\&\&} \FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\VariableTok{XB\_PROFILE}\OperatorTok{=}\NormalTok{debug }\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\end{Highlighting}
+\end{Shaded}
+
+The presets write \texttt{build/debug} and \texttt{build/release}; the in-place \texttt{build/} tree
+that predates them is kept and still accepted by the loader. Do not delete it.
+\texttt{ccxxVersion} is added as a subdirectory with \texttt{XBOOM\_BUILD\_TESTS=OFF} and
+\texttt{XBOOM\_BUILD\_EXAMPLES=OFF}. Keep position-independent code enabled for the
+static core libraries. The release preset adds \texttt{-O3\ -DNDEBUG}, LTO when
+available, stack protection and \texttt{RELRO}/\texttt{NOW}.
+
+\texttt{xboom\_gtk/profile.py} is the only place that decides which library is loaded
+and how much UI is shown: \texttt{XB\_PROFILE=release\textbar{}debug} (default release),
+\texttt{XB\_DEV=1}, and \texttt{xboom-gtk\ -\/-release\textbar{}-\/-debug\textbar{}-\/-dev}. Command-line flags win.
+\texttt{XB\_FFI\_LIB} still names one shared object directly. Do not bypass it from a
+page or a test.
+
+The release profile is a product UI, not a debug view: no Monitor, no Commands
+console, no raw blocks, ids, counters or unresolved toggles. Any new page must
+ask \texttt{window.dev} before exposing protocol-level material, and \texttt{tests/test\_ui.py}
+must cover both profiles.
+
+C++ style uses this tree\textquotesingle s \texttt{.clang-format} (LLVM, two spaces, 80 columns):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{clang{-}format} \AttributeTok{{-}{-}dry{-}run} \AttributeTok{{-}{-}Werror}\NormalTok{ native/}\PreprocessorTok{*}\NormalTok{.h native/}\PreprocessorTok{*}\NormalTok{.cpp}
+\end{Highlighting}
+\end{Shaded}
+
+Python style: four spaces, dataclasses for records, type hints on public
+functions. Prefer explicit widgets over UI files.
+
+\subsection{ABI rules}\label{abi-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{xb\_state}, \texttt{xb\_event}, \texttt{xb\_command\_info}, \texttt{xb\_inbound\_info} and
+  \texttt{xb\_classification} are ABI. Change them only with an \texttt{XB\_FFI\_VERSION} bump,
+  a matching \texttt{ctypes} update and a size test.
+\item
+  No callbacks from C++ into Python. Runner callbacks push records into the
+  bounded event queue; Python polls them from the GTK main loop.
+\item
+  Every exported C function catches C++ exceptions. No exception crosses the
+  boundary.
+\item
+  The event queue is bounded. Keep the dropped-event counter visible.
+\item
+  \texttt{xb\_client\_connect} remains blocking; call it on a worker thread. Do not
+  free a client while a connect is in flight.
+\end{itemize}
+
+\subsection{Safety}\label{safety}
+
+\begin{itemize}
+\tightlist
+\item
+  The initial sequence is read-only: keepalive, automatic App Connect ack,
+  full query. Do not add automatic writes or automatic connections.
+\item
+  Discovery may fill the address and preselect a device; it must never press
+  Connect on the user\textquotesingle s behalf.
+\item
+  The native facade refuses \texttt{risk\_of().risky} commands. Do not add a raw-byte
+  send path. Firmware transfer and factory reset stay unavailable.
+\item
+  Destructive UI actions require explicit confirmation; the EQ reset is the
+  only one currently present.
+\item
+  No automatic reconnect, no firmware upload, no device reset.
+\item
+  Never claim a hardware result from this tree. State which checks ran and
+  that the speaker was not contacted.
+\end{itemize}
+
+\subsection{Documentation}\label{documentation}
+
+Update \texttt{README.md} for behavior changes. Record build/test evidence in
+\texttt{.opencode/status.md} and the project-level \texttt{.opencode} files when a mission is
+active. Keep \texttt{../AGENTS.md}\textquotesingle s project table and commands current.
+
+\end{document}

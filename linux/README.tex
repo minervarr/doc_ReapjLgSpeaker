@@ -1,0 +1,441 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{XBOOM Control --- GTK4 frontend}\label{xboom-control--gtk4-frontend}
+
+A Linux GTK 4 / libadwaita frontend for the LG XBOOM SPP client. It is a
+presentation layer over the C++17 core in \texttt{../ccxxVersion/}; the protocol
+implementation stays there.
+
+\begin{verbatim}
+GTK4 + libadwaita (Python 3.14, PyGObject)
+        │ ctypes (Python stdlib)
+        ▼
+libxboom_ffi.so        native/xboom_ffi.cpp
+        │ C++17
+        ▼
+xboom_core + xboom_platform_linux        ../ccxxVersion, unchanged
+\end{verbatim}
+
+\subsection{Status}\label{status}
+
+\begin{itemize}
+\tightlist
+\item
+  Offline build and 84 tests pass on 2026-10-31, in both profiles.
+\item
+  The default profile is \texttt{release}: an optimised native library and a plain
+  speaker UI without the frame monitor, the atlas console or raw hex blocks.
+  \texttt{-\/-debug} (or \texttt{XB\_PROFILE=debug}) keeps the developer pages and the
+  unoptimised library; \texttt{-\/-dev} shows the developer pages over the release
+  build.
+\item
+  Discovery and selection are read-only. The app preselects a speaker but never
+  auto-connects or auto-pairs; pressing Connect is always required.
+\item
+  No SPP/RFCOMM link was opened while verifying this tree. Read-only discovery
+  found the PL7 while it was already connected to the host at A2DP level; that
+  is host state, not an app action.
+\item
+  Firmware transfer, factory reset, raw-byte sends and mood lighting writes are
+  not exposed. The native client refuses firmware (\texttt{0x0E}) and the whole
+  factory/reset command family (\texttt{0x46}).
+\end{itemize}
+
+\subsection{Requirements}\label{requirements}
+
+System packages (Arch names; no pip):
+
+\begin{verbatim}
+gtk4 libadwaita python-gobject bluez bluez-utils cmake ninja gcc
+\end{verbatim}
+
+Python 3.10+ (3.14 tested), PyGObject 3.58, GTK 4.24, libadwaita 1.10,
+CMake 3.20+, Ninja, BlueZ (\texttt{bluetoothctl} and \texttt{bluetooth/rfcomm.h}).
+
+The core is built from \texttt{../ccxxVersion} by this project\textquotesingle s CMake. \texttt{ccxxVersion}
+does not acquire a Python or GTK dependency.
+
+\subsection{Build}\label{build}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ LG\_DECOMP/gtkVersion}
+\FunctionTok{cmake} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\FunctionTok{cmake} \AttributeTok{{-}{-}build} \AttributeTok{{-}{-}preset}\NormalTok{ release}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{-\/-preset\ debug} builds an unoptimised library with symbols instead. Both
+presets write under \texttt{build/}: \texttt{build/release/lib/libxboom\_ffi.so} and
+\texttt{build/debug/lib/libxboom\_ffi.so}. The older in-place \texttt{build/} tree is still
+accepted by the loader as a fallback, so an existing checkout keeps working.
+
+The release preset uses \texttt{-O3\ -DNDEBUG}, link-time optimisation when the
+toolchain supports it (\texttt{check\_ipo\_supported}), stack protection
+(\texttt{-fstack-protector-strong}, \texttt{-fstack-clash-protection}) and \texttt{RELRO}/\texttt{BIND\_NOW}.
+The debug preset keeps \texttt{-O0\ -g}. Both link the core as position-independent
+static libraries into the shared facade.
+
+\subsection{Run}\label{run}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./xboom{-}gtk}              \CommentTok{\# release profile: simple UI}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}debug}      \CommentTok{\# debug build and developer pages}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}dev}        \CommentTok{\# release build, developer pages on}
+\ExtensionTok{./xboom{-}gtk} \AttributeTok{{-}{-}version}    \CommentTok{\# profile and loaded library path}
+\end{Highlighting}
+\end{Shaded}
+
+or:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ xboom\_gtk}
+\end{Highlighting}
+\end{Shaded}
+
+The flags correspond to \texttt{XB\_PROFILE=release\textbar{}debug} and \texttt{XB\_DEV=1};
+command-line flags win. The library is searched in the selected profile\textquotesingle s tree
+first, then the legacy \texttt{build/lib} tree, then the other profile. Set
+\texttt{XB\_FFI\_LIB=/path/to/libxboom\_ffi.so} to bypass that search entirely. If the
+requested build tree is missing, the launcher prints one line to stderr and
+uses the library it found.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& Release (default) & Debug \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Native library & \texttt{build/release}, optimised, LTO & \texttt{build/debug}, \texttt{-O0\ -g} \\
+Pages & Connection, Overview, Volume, Lighting, Equalizer, Settings, About & all nine pages, including Monitor and Commands \\
+Overview & names, learned values & model/peer bytes, state byte, counters, raw reply blocks \\
+Connection & detected speaker, filter, last used, Advanced & same plus channel/scan/address in the main group \\
+Lighting / EQ & names and colours only & theme ids, capability reply, preset id, raw EQ block \\
+Settings & labelled settings; the unresolved group is hidden & plus the unresolved toggles \\
+About & version and scope & Python/GTK/ABI/atlas versions and the library path \\
+\end{longtable}
+}
+
+\texttt{-\/-dev} is the supported way to inspect frames while running the optimised
+library; \texttt{-\/-debug} also changes the library.
+
+The last speaker address is stored in
+\texttt{\$XDG\_CONFIG\_HOME/xboom-gtk/config.ini} (default \texttt{\textasciitilde{}/.config/xboom-gtk/}).
+Only that address is written: no frames, logs, credentials or telemetry.
+
+\subsection{Device discovery}\label{device-discovery}
+
+On first show, the Connection page runs a read-only \texttt{bluetoothctl} query and
+fills the speaker list, preferring:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  a connected device with SPP and an LG/XBOOM/A501 name,
+\item
+  another connected SPP device,
+\item
+  a paired SPP device,
+\item
+  the last address stored in the config file.
+\end{enumerate}
+
+The list is filtered to the original app\textquotesingle s name prefixes (\texttt{LG\ }, \texttt{LG-},
+\texttt{A501}, \texttt{xboom}) by default; switch "Only LG / XBOOM devices" off to see every
+known device. The recommended device is preselected and its address is
+auto-filled, so normal use needs no MAC typing.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Refresh} re-reads BlueZ\textquotesingle s known-device cache.
+\item
+  \textbf{Scan 8 s} runs a classic discovery. It does not pair or connect.
+\item
+  Pairing stays in BlueZ (\texttt{bluetoothctl} or Blueman). The app never pairs,
+  trusts or connects automatically.
+\item
+  \texttt{connected} in the list means a Bluetooth profile (for example A2DP) is up;
+  the SPP link is still created only by the Connect button.
+\end{itemize}
+
+This mirrors the original Android app\textquotesingle s bonded/discovered-device filters and
+last-address preference; the reopening record and Evidence IDs are in
+\texttt{../prototype/PLAN.md} and
+\texttt{../prototype/evidence/rea-2026-10-31-device-selection.json}.
+
+\subsection{Test}\label{test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\VariableTok{XB\_PROFILE}\OperatorTok{=}\NormalTok{debug }\ExtensionTok{python3} \AttributeTok{{-}m}\NormalTok{ unittest discover }\AttributeTok{{-}s}\NormalTok{ tests }\AttributeTok{{-}v}
+\end{Highlighting}
+\end{Shaded}
+
+The suite needs no speaker. It checks:
+
+\begin{itemize}
+\tightlist
+\item
+  C/Python ABI structure sizes and a frame round-trip;
+\item
+  the 99-row atlas, classification and risk metadata;
+\item
+  exact payload bytes for lighting, Jellybean, EQ, settings and sleep;
+\item
+  profile parsing, flag stripping and library lookup order;
+\item
+  BlueZ \texttt{bluetoothctl} parsing, target-name filtering, ranking and last-address
+  preference, using synthetic output and a fake runner;
+\item
+  snapshot conversion and configuration;
+\item
+  GTK page construction in both profiles when a display is available (skipped
+  otherwise), including which developer surfaces a profile exposes.
+\end{itemize}
+
+The tests do not exercise RFCOMM or a real speaker.
+
+\subsection{What the UI does}\label{what-the-ui-does}
+
+Seven pages are always present; Monitor and Commands are developer pages
+shown by \texttt{-\/-debug} or \texttt{-\/-dev}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Page & Purpose \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Connection & Detected speaker, connect/disconnect. Address, RFCOMM channel, scan-all, timeouts and session defaults live under Advanced (the main group in debug). \\
+Overview & Learned firmware, volume and lighting/EQ state. Debug adds model/peer bytes, counters and raw reply blocks. \\
+Volume & Slider/spin bounded by \texttt{volume\_max}, one-step buttons, apply. Debug adds the state byte, maximum and last-sent level. \\
+Lighting & Device-advertised LED themes, party beat/flicker, Jellybean colour/speed/beat; capability refresh. Debug adds theme ids and the capability reply. \\
+Equalizer & Known presets \texttt{0x02} Standard and \texttt{0x91} Custom (hardware-verified), \texttt{0x88} Sound Boost (app/CLI mapping). Debug adds an arbitrary ID spin and the raw 38-byte status block. Confirmed user-EQ reset. \\
+Settings & Settings-channel toggles/enums/numbers and the sleep timer. Debug adds the unresolved toggles. \\
+Monitor & Debug only. TX/RX frame table with classification, payload, raw bytes, filters, follow, 2000-row cap. \\
+Commands & Debug only. Searchable 99-row atlas with payload shape, channel, evidence and provenance; framed preview and send. \\
+About & Version and scope. Debug adds Python/GTK/ABI/atlas versions, the profile and the loaded library. \\
+\end{longtable}
+}
+
+The initial connection sends only the keepalive, the automatic App Connect
+ack and the read-only full query. Every other frame is user-initiated and
+appears in the monitor, including keepalives and acks.
+
+\subsubsection{Settings and evidence}\label{settings-and-evidence}
+
+The settings page is write-only: the speaker does not report most values, so a
+switch shows the value that will be sent, not the device\textquotesingle s current state. Only
+\texttt{0x06} and \texttt{0x2D} were written on hardware on 2026-10-24; the other rows are
+static reconstructions. The five unresolved toggles (\texttt{0x07}, \texttt{0x1D}, \texttt{0x33},
+\texttt{0x36}, \texttt{0x4B}) keep their numeric names and appear only in the debug profile.
+
+The EQ block (\texttt{0x67}, 38 bytes) and capability blobs are shown raw only in the
+debug profile. Lighting mood controls are not implemented in this build.
+
+\subsection{Native facade}\label{native-facade}
+
+\texttt{native/xboom\_ffi.h} is a versioned C ABI. \texttt{native/xboom\_ffi.cpp} adds:
+
+\begin{itemize}
+\tightlist
+\item
+  an opaque \texttt{xb\_client} that owns \texttt{SessionRunner} and the RFCOMM transport;
+\item
+  a bounded event queue filled by runner callbacks, so no Python is called
+  from a C++ thread;
+\item
+  a logging \texttt{ITransport} wrapper so every write, including keepalives and App
+  Connect acks, is visible in the monitor;
+\item
+  fixed-layout \texttt{xb\_state} and \texttt{xb\_event} records mirrored by \texttt{ctypes};
+\item
+  refusal of risky commands before a frame is built.
+\end{itemize}
+
+\texttt{xb\_sizeof\_*} and the \texttt{struct\_size} fields let \texttt{tests/test\_ffi.py} detect layout
+drift. Changing a structure requires a \texttt{XB\_FFI\_VERSION} bump and a matching
+Python update.
+
+Threading:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{xb\_client\_connect} is blocking; the window runs it on a worker thread.
+\item
+  \texttt{xb\_client\_poll\_event}, \texttt{snapshot} and \texttt{send\_*} run on the GTK thread.
+\item
+  \texttt{close()} waits for a connect attempt instead of freeing the client under a
+  running C++ call.
+\item
+  There is no automatic reconnect; create a new client.
+\end{itemize}
+
+\subsection{Safety and limits}\label{safety-and-limits}
+
+\begin{itemize}
+\tightlist
+\item
+  The speaker accepts one SPP client. Close the phone app or disconnect the
+  phone first, or the probe will fail.
+\item
+  No telemetry, accounts, cloud sync, firmware upload or network calls.
+\item
+  No raw-byte escape hatch in the GUI. The command console sends framed
+  commands only and is risk-gated by the native client.
+\item
+  The app does not connect or write automatically. Keepalive and the App
+  Connect ack are protocol requirements; everything else is a user action.
+\item
+  Device discovery is automatic and read-only; pairing remains external. The
+  \texttt{Scan\ 8\ s} path was unit-tested but not exercised against a live adapter.
+\item
+  Host media control (MPRIS), DJ mode, karaoke, woofer, dot animation,
+  ultragear, one-touch, dual-play, radio and USB pages are not implemented.
+\item
+  The UI was not driven against a real PL7 by this implementation. See
+  \texttt{../prototype/PLAN.md} for the hardware checks that were actually done.
+\end{itemize}
+
+\subsection{Layout}\label{layout}
+
+\begin{verbatim}
+gtkVersion/
+  CMakeLists.txt
+  CMakePresets.json         debug and release build trees
+  xboom-gtk                 launcher
+  native/xboom_ffi.h        C ABI
+  native/xboom_ffi.cpp      runner, event queue, logging transport
+  xboom_gtk/profile.py      profile, flags and library lookup
+  xboom_gtk/ffi.py          ctypes mirror and library loader
+  xboom_gtk/client.py       connect/event/send wrapper
+  xboom_gtk/devices.py      BlueZ discovery, target filter and ranking
+  xboom_gtk/commands.py     payload builders (byte-exact ports)
+  xboom_gtk/protocol.py     atlas, frame preview, risk helpers
+  xboom_gtk/state.py        SessionState view
+  xboom_gtk/window.py       main window, pump, connection lifecycle
+  xboom_gtk/pages/          one module per page
+  tests/                    offline unittest suite
+\end{verbatim}
+
+Protocol authority remains \texttt{../prototype/} and
+\texttt{../ccxxVersion/src/atlas.cpp}. The Python payload builders are ports pinned by
+tests; they do not introduce a second command table.
+
+\end{document}

@@ -1,0 +1,342 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{LG XBOOM SPP protocol --- core notes}\label{lg-xboom-spp-protocol--core-notes}
+
+This is the protocol ledger for the C++ core. It is deliberately smaller than
+\texttt{../prototype/PROTOCOL.md}; that file remains the full analysis. Claims here
+carry an evidence level:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{observed} --- seen on the LG-PL7 or in a btsnoop capture;
+\item
+  \textbf{derived} --- computed from observed bytes (checksum, parsed fields);
+\item
+  \textbf{inferred} --- reconstructed from the decompiled app.
+\end{itemize}
+
+The core does not send firmware or factory-reset frames. The command atlas in
+\texttt{src/atlas.cpp} is the machine-readable table.
+
+\subsection{Frame}\label{frame}
+
+\begin{verbatim}
+offset 0   'A' 0x41
+offset 1   'T' 0x54
+offset 2   model id / major
+offset 3   command / minor
+offset 4   payload length N
+offset 5.. payload[N]
+offset 5+N checksum
+total length = 6 + N
+checksum = (-(N + sum(payload))) & 0xFF
+\end{verbatim}
+
+The parser resynchronizes on \texttt{41\ 54}, waits for the declared length and returns
+bad-checksum frames with \texttt{checksum\_ok\ ==\ false}. A bad frame is not used for
+session learning or automatic actions. This is a deliberate hardening over the
+Python prototype, which learned from parsed frames even when the checksum
+failed; see \texttt{PORTING.md}.
+
+\subsection{Direction is a separate namespace}\label{direction-is-a-separate-namespace}
+
+The same command byte means different things inbound and outbound:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Byte & Outbound & Inbound \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{0x0A} & display notification: playing & play request from the speaker \\
+\texttt{0x0B} & display notification: paused & pause request, or keepalive reply when major 0 and payload \texttt{{[}07{]}} \\
+\texttt{0x0C} & never sent & stop request from the speaker \\
+\texttt{0x14} & sleep timer (major 0x0D) or App Connect ack (major 0) & App Connect request (major 0) \\
+\texttt{0x16} & query & query reply \\
+\end{longtable}
+}
+
+Do not copy the outbound table into inbound labels.
+
+\subsection{Major channels}\label{major-channels}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Major & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+device (\texttt{k6.a.y1()}, default \textbf{7}) & volume, transport display, lighting, EQ, DJ, karaoke \\
+\texttt{0x0D} & settings, sleep timer, one-touch, healing colour; hardcoded by the app \\
+\texttt{0x41} & USB media browsing/playback \\
+\texttt{0x00} & keepalive, query, App Connect ack, disconnect \\
+\texttt{0x0E} & firmware transfer \\
+\texttt{0x0C} & device-info channel; \texttt{0x0C/0x02} is a CDN progress poll \\
+\end{longtable}
+}
+
+The major is per channel, not global. A settings command sent with the device
+major is not equivalent to the app\textquotesingle s hardcoded \texttt{0x0D} frame.
+
+\subsection{Session behavior}\label{session-behavior}
+
+\subsubsection{Connection}\label{connection}
+
+The app sends a keepalive every three seconds:
+
+\begin{verbatim}
+41 54 00 0b 00 00
+\end{verbatim}
+
+The PL7 replies:
+
+\begin{verbatim}
+41 54 00 0b 01 07 f8
+\end{verbatim}
+
+\texttt{Session::poll()} returns a keepalive when due; the first call is immediate.
+\texttt{SessionRunner} sends it on the timer thread.
+
+\subsubsection{App Connect}\label{app-connect}
+
+The speaker sends:
+
+\begin{verbatim}
+41 54 00 14 06 <mac0..mac5> <chk>
+\end{verbatim}
+
+The client acknowledges with:
+
+\begin{verbatim}
+41 54 00 14 07 01 <mac0..mac5> <chk>
+\end{verbatim}
+
+The speaker re-sends the request immediately after every ack. The session
+rate-limits acks to one per configured interval (default 5 s). Acking every
+repeat creates a tight loop (observed: 104 acks in 1.5 s).
+
+\subsubsection{Queries and read/write commands}\label{queries-and-readwrite-commands}
+
+Commands are read/write. An empty payload or a query sub-type asks for state;
+the reply repeats the same \texttt{(major,\ cmd)}.
+
+The app\textquotesingle s connection sequence includes:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Query & Reply \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{00/16} & \texttt{00/16\ {[}00{]}} \\
+\texttt{0D/16} & \texttt{0D/16\ {[}00,\ major,\ minor{]}} \\
+\texttt{07/03} & 17-byte state block \\
+\texttt{07/67\ {[}00{]}} & 38-byte EQ block \\
+\texttt{07/48} & dual-play block \\
+\texttt{07/49\ {[}02{]}} & supported theme list \\
+\texttt{07/49\ {[}05{]}} & supported colour list \\
+\texttt{07/49} & current theme \texttt{{[}00,\ theme{]}} \\
+\texttt{07/69\ {[}00{]}} / \texttt{{[}02{]}} & mood status/list, if supported \\
+\end{longtable}
+}
+
+\texttt{Session::build\_full\_query()} returns this sequence. It sends no write.
+
+\subsubsection{Volume}\label{volume}
+
+\begin{verbatim}
+41 54 <model> 02 02 <state> <level> <chk>
+\end{verbatim}
+
+The PL7 accepts level 0..30. Other models may use 0..100; \texttt{SessionConfig}
+carries \texttt{volume\_max}. The state byte is learned from inbound \texttt{0x02} or from the
+\texttt{0x03} block; the PL7 reports \texttt{0x1E}.
+
+The speaker echoes \texttt{07/02\ {[}state,\ level{]}}, and the \texttt{07/03} state block carries
+the level at byte \texttt{{[}3{]}} when the block starts \texttt{FF\ 00}. Do not invent a level if
+the model never reports one.
+
+\subsubsection{Lighting}\label{lighting}
+
+Two selectors, easily confused:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Selector & Command & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+LED theme & \texttt{0x49\ {[}0,\ theme{]}} & visible pattern; IDs 0 and 16..26 \\
+lighting mood & \texttt{0x69\ {[}1,\ mood{]}} & colour group for \texttt{0x6D/0x6E/0x73}; 0..4 \\
+\end{longtable}
+}
+
+The PL7 advertises themes \texttt{0/16/19/20/26} and colours 20..25 for theme 26
+(Jellybean). It does \textbf{not} advertise theme 23 (My Style) and does not answer
+the mood probe.
+
+Jellybean uses \texttt{0x49\ {[}7,\ speed,\ beat,\ colour{]}}; speed 1 slow, 0 moderate, 2
+fast; colour is a device ID 20..25. Party/Water/Forest beat uses
+\texttt{0x49\ {[}3,\ on{]}}.
+
+The first byte of \texttt{0x6D/0x6E/0x73} is the \textbf{mood}, not a zone and not a theme.
+A colour/strobe frame addressed to mood 0 is expected to be ignored.
+
+\subsubsection{EQ}\label{eq}
+
+\texttt{0x1F\ {[}00,\ preset{]}} \textbf{selects} a preset; it is not a read. Read the state with
+\texttt{0x67\ {[}00{]}}. The PL7 preset IDs observed are Standard \texttt{0x02}, SOUND BOOST
+\texttt{0x88}, Custom \texttt{0x91}.
+
+The 38-byte EQ block is captured but not fully decoded. \texttt{SessionState} keeps it
+raw.
+
+\subsubsection{Transport}\label{transport}
+
+\texttt{0x0A} and \texttt{0x0B} outbound are display notifications for the app\textquotesingle s own player,
+not A2DP controls. \texttt{0x0C} is inbound-only. On Linux, control host playback
+through MPRIS/\texttt{playerctl}; that is outside this core. Raw display frames remain
+available through \texttt{build\_command()}.
+
+\subsection{Observed PL7 facts}\label{observed-pl7-facts}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Fact & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RFCOMM channels that speak AT & 1 and 2 \\
+Channels that open but answer \texttt{ff\ 55\ ...} & 4 and 13 \\
+Working device major & \texttt{0x07} \\
+Volume & \texttt{07/02}, level 0..30 \\
+State byte & \texttt{0x1E}, learned from inbound \texttt{0x02} \\
+Keepalive & \texttt{00/0B} every 3 s \\
+Query & \texttt{00/16}; with major 7 returns \texttt{0D/16\ {[}00,\ 0a,\ 05{]}} \\
+Firmware reported & \texttt{0.10.5}, later sessions reported \texttt{0.10.4} / \texttt{0.10.3} \\
+LED themes & \texttt{0,\ 16,\ 19,\ 20,\ 26} \\
+Jellybean colours & \texttt{20..25} \\
+\end{longtable}
+}
+
+The firmware minor is reported, not normalized. Do not treat the last byte as
+a stable build identifier.
+
+\subsection{Unknowns}\label{unknowns}
+
+These are not modelled as facts:
+
+\begin{itemize}
+\tightlist
+\item
+  the 38-byte EQ block field layout;
+\item
+  the 101-byte and 16-byte capability blobs (\texttt{00/06}, \texttt{00/08});
+\item
+  the full inbound map in \texttt{g6.l.D/E/F} (the 10k-instruction handlers);
+\item
+  model-byte learning (\texttt{k6.a.da}, \texttt{g6.l.J});
+\item
+  visible effects of mood/colour/brightness, party strobe, candle, karaoke and
+  one-touch on the PL7;
+\item
+  firmware transfer and factory reset behavior.
+\end{itemize}
+
+The core keeps raw bytes where decoding is incomplete. Do not add speculative
+field names or decoders.
+
+\subsection{Safety}\label{safety}
+
+\begin{itemize}
+\tightlist
+\item
+  Firmware transfer (\texttt{0x0E}) and factory/reset (\texttt{0x46\ {[}1,0,0{]}}) are metadata
+  only. \texttt{risk\_of()} exists so applications can gate them.
+\item
+  No command is sent automatically except keepalive and the rate-limited App
+  Connect ack.
+\item
+  The Linux example sends only read-only queries after the handshake.
+\end{itemize}
+
+\end{document}

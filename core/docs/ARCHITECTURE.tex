@@ -1,0 +1,403 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Architecture}\label{architecture}
+
+\subsection{Goals}\label{goals}
+
+\begin{itemize}
+\tightlist
+\item
+  One small C++17 library that another program can link.
+\item
+  No Python, no CLI, no terminal assumptions.
+\item
+  Platform-specific I/O isolated behind \texttt{ITransport}.
+\item
+  Deterministic protocol state that is easy to test without Bluetooth.
+\item
+  A public API a human can read once and an AI can modify without guessing.
+\end{itemize}
+
+\subsection{Layers}\label{layers}
+
+\begin{verbatim}
+                 application
+                     |
+        +------------+------------+
+        |                         |
+   xboom_core                presentation
+   frame, atlas,             (application-owned:
+   classify, session,         CLI, GUI, JSON, menus)
+   runner
+        |
+        | ITransport
+        |
+   platform/linux       platform/android (later)
+   RFCOMM / BlueZ       BluetoothSocket / JNI
+\end{verbatim}
+
+Dependency rule: arrows point down. \texttt{xboom\_core} never includes a platform
+header. \texttt{platform/linux} includes core headers and POSIX/BlueZ headers.
+
+\subsection{Core modules}\label{core-modules}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Header & Responsibility \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{types.hpp} & \texttt{Byte}, byte views, clock alias, \texttt{BluetoothAddress} \\
+\texttt{frame.hpp} & wire codec, incremental parser, keepalive bytes \\
+\texttt{atlas.hpp} & command table, enums, major policy, risk metadata \\
+\texttt{classify.hpp} & structured direction-aware frame classification \\
+\texttt{session.hpp} & passive protocol state machine \\
+\texttt{transport.hpp} & platform byte-stream contract \\
+\texttt{runner.hpp} & optional background I/O and keepalive timer \\
+\end{longtable}
+}
+
+There is deliberately no \texttt{json}, \texttt{cli}, \texttt{media} or \texttt{devices} module here.
+
+\subsection{Frame codec}\label{frame-codec}
+
+\texttt{frame.hpp} mirrors the wire format:
+
+\begin{verbatim}
+41 54 <model> <cmd> <len> <payload...> <checksum>
+checksum = (-(len + sum(payload))) & 0xFF
+\end{verbatim}
+
+\texttt{FrameParser} is incremental. It skips noise, keeps an incomplete candidate for
+the next read, and returns bad-checksum frames with \texttt{checksum\_ok\ ==\ false}.
+The buffer is bounded: a frame can never exceed 261 bytes.
+
+The parser does not validate command semantics. That belongs to the atlas and
+the session.
+
+\subsection{Atlas and classification}\label{atlas-and-classification}
+
+\texttt{src/atlas.cpp} contains every outbound \texttt{(major\ policy,\ cmd)} row the prototype
+recovered. The row is data:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{MajorPolicy::Device} uses the learned model byte (default 7).
+\item
+  \texttt{MajorPolicy::Fixed} uses \texttt{fixed\_major} (0x00, 0x0D, 0x41, 0x0E, 0x0C).
+\item
+  \texttt{Evidence} distinguishes static reconstruction from observed behavior.
+\item
+  \texttt{note} and \texttt{source} preserve provenance; they are \texttt{string\_view} and do not
+  allocate.
+\end{itemize}
+
+\texttt{find\_outbound(cmd,\ std::nullopt)} selects device-major rows.
+\texttt{find\_outbound(cmd,\ 0x0D)} selects a fixed-channel row. This is how the same
+command byte can mean different things on different channels.
+
+\texttt{classify()} returns a structured \texttt{FrameClassification}; it never formats a
+human string. Applications can use the label, kind and sub-type as they wish.
+
+\subsection{Passive session vs runner}\label{passive-session-vs-runner}
+
+\texttt{Session} owns protocol state and nothing else:
+
+\begin{verbatim}
+ingest(bytes, now) -> parsed frames + automatic outbound frames
+poll(now)          -> optional keepalive
+build_*()          -> frames to send
+note_sent(frame)   -> tx count and learned volume update
+snapshot()         -> copy of SessionState
+\end{verbatim}
+
+No socket, no thread, no sleep. Time is passed in, so tests use arbitrary
+\texttt{Clock::time\_point} values and expect exactly the same behavior as production.
+
+\texttt{SessionRunner} is a convenience wrapper:
+
+\begin{itemize}
+\tightlist
+\item
+  owns one \texttt{ITransport} and one \texttt{Session};
+\item
+  starts one reader thread and one keepalive timer;
+\item
+  serializes writes with a mutex;
+\item
+  calls \texttt{Session::ingest} on received bytes;
+\item
+  sends the auth acknowledgment returned by \texttt{ingest};
+\item
+  sends the keepalive returned by \texttt{poll};
+\item
+  invokes callbacks outside the session lock.
+\end{itemize}
+
+Applications with an existing event loop should use \texttt{Session} directly. The
+runner is optional, not the only supported model.
+
+\subsection{Threading rules}\label{threading-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Session} is internally synchronized. Public methods are safe from multiple
+  threads.
+\item
+  \texttt{SessionState} is a value type. \texttt{snapshot()} is the only supported way to
+  read state while a runner is active.
+\item
+  \texttt{SessionRunner::send()} and \texttt{send\_raw()} are safe from multiple threads.
+\item
+  \texttt{ITransport::close()} is idempotent and thread-safe. It must wake a blocked
+  \texttt{receive\_some()}.
+\item
+  \texttt{SessionRunner::stop()} is idempotent. Callbacks must not call it
+  synchronously.
+\item
+  Callback exceptions are not caught; callbacks must not throw.
+\end{itemize}
+
+\subsection{Error model}\label{error-model}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{IoResult} carries \texttt{IoStatus}, byte count and \texttt{errno}.
+\item
+  \texttt{RfcommError} carries a small code, a message and the OS error.
+\item
+  \texttt{build\_frame} throws \texttt{std::invalid\_argument} only for a payload longer than
+  255 bytes, a programmer error.
+\item
+  The parser and session never throw on malformed input. Malformed frames are
+  returned or skipped according to the protocol rules.
+\item
+  The core never prints or logs. Applications decide what to do with errors.
+\end{itemize}
+
+\subsection{Session learning rules}\label{session-learning-rules}
+
+The session mirrors the prototype\textquotesingle s observed rules:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Input & State change \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{0x03} state block & raw block; if \texttt{{[}FF,\ 00,\ ...{]}}, volume state + reported level \\
+\texttt{0x02} volume echo & volume state byte and reported/last level \\
+\texttt{0x16} reply with \texttt{{[}00,\ major,\ minor{]}} & peer id + firmware \\
+\texttt{0x67} & raw EQ block \\
+\texttt{0x48} & raw dual-play block \\
+\texttt{0x49\ {[}00,\ theme{]}} & current lighting theme \\
+\texttt{0x49\ {[}02,\ ...{]}} & supported theme list \\
+\texttt{0x49\ {[}05,\ theme,\ count,\ ...{]}} & supported colours per theme \\
+\texttt{0x49\ {[}07,\ speed,\ beat,\ colour{]}} & Jellybean state \\
+\texttt{0x69\ {[}00,\ mood{]}} & mood supported + current mood \\
+\texttt{0x69\ {[}02,\ ...{]}} & mood supported + list \\
+\texttt{0x1F\ {[}00,\ preset{]}} & EQ preset \\
+inbound \texttt{0x14} with 6 bytes & rate-limited App Connect ack \\
+\end{longtable}
+}
+
+Unknown blocks are kept as raw vectors. Do not add speculative decoders.
+
+\subsection{Platform contract}\label{platform-contract}
+
+\texttt{ITransport} is deliberately small:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{IoResult send\_all}\OperatorTok{(}\NormalTok{ByteSpan}\OperatorTok{);}
+\NormalTok{IoResult receive\_some}\OperatorTok{(}\NormalTok{MutableByteSpan}\OperatorTok{,} \BuiltInTok{std::}\NormalTok{chrono::milliseconds}\OperatorTok{);}
+\DataTypeTok{void}\NormalTok{ close}\OperatorTok{()} \KeywordTok{noexcept}\OperatorTok{;}
+\DataTypeTok{bool}\NormalTok{ is\_open}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept}\OperatorTok{;}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{Timeout} is not an error. \texttt{Closed} is end of stream. \texttt{Error} carries errno.
+The runner polls with a bounded timeout and relies on \texttt{close()} to interrupt a
+blocked read.
+
+\subsection{Linux platform}\label{linux-platform}
+
+\texttt{platform/linux/rfcomm.cpp} is the only file that includes
+\texttt{bluetooth/bluetooth.h} and \texttt{bluetooth/rfcomm.h}. The public namespace is
+\texttt{xboom::platform::linux\_os}; the \texttt{\_os} suffix avoids GCC\textquotesingle s \texttt{linux} macro in GNU
+extension modes. It provides:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{BluetoothAddress} conversion (the core type is platform-free);
+\item
+  nonblocking connect with a timeout, then restore blocking mode;
+\item
+  \texttt{RfcommTransport} with \texttt{poll()}-based reads and \texttt{MSG\_NOSIGNAL} writes;
+\item
+  \texttt{probe\_protocol()}: send keepalive, wait for any valid AT frame;
+\item
+  \texttt{connect\_speaker()}: preferred channels 1/2/4/13, then 1..30 if allowed;
+\item
+  \texttt{channel\_plan()}: pure, testable channel order.
+\end{itemize}
+
+An explicit channel is trusted without probing, matching the prototype. A
+discovered channel must answer the keepalive with a valid frame.
+
+\subsection{CMake targets}\label{cmake-targets}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{xboom\_core} --- static library by default; \texttt{xboom::core}.
+\item
+  \texttt{xboom\_platform\_linux} --- only when BlueZ headers are present;
+  \texttt{xboom::platform\_linux}.
+\item
+  \texttt{xboom\_tests} --- CTest target.
+\item
+  \texttt{xboom\_linux\_example} --- optional minimal example.
+\end{itemize}
+
+The package is installable and exports both targets. \texttt{xboomConfig.cmake}
+depends only on \texttt{Threads}.
+
+\subsection{What is intentionally absent}\label{what-is-intentionally-absent}
+
+\begin{itemize}
+\tightlist
+\item
+  CLI/menu/argument parsing.
+\item
+  JSON output.
+\item
+  Host media (MPRIS/\texttt{playerctl}).
+\item
+  BlueZ device discovery and ranking.
+\item
+  btsnoop capture parsing.
+\item
+  Firmware upload and factory reset.
+\item
+  Android/Apple platform code.
+\end{itemize}
+
+These are not core protocol concerns. Add them as separate libraries or
+application modules, and keep the dependency direction intact.
+
+\end{document}

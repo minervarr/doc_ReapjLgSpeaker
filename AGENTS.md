@@ -19,6 +19,10 @@ src_MatrixPlayer) was split into three independent sibling repositories without 
 - Historical paths (/home/nerio, ../rea, ~/.config/opencode) inside the evidence records, ccxxVersion/docs/xboom-core.log
   and the notes below describe the author's machine at analysis time, not this split.
 
+UPDATE 2026-12-26 (Minervarr refactor): src_linux_LgSpeakerControl no longer exists as a product. Its code is in
+test_LgSpeakerControl/linux/ (native/, rfcomm/, CMakeLists.txt, tests/) and test_ builds src_LgSpeakerControl directly (no RLS_LINUX_DIR).
+How to use the library and how to connect it to Linux: USAGE_AND_LINUX.tex. Boundary of the essential repo: src_LgSpeakerControl/ESSENCE.tex.
+
 Rules: always use `git_wrapper` instead of plain `git`; documentation is written in .tex files.
 
 ---- original AGENTS.md follows ----

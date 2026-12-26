@@ -15,18 +15,15 @@ Every project has exactly three repositories: source (with the license only), te
         (\texttt{c\_api.h}, \texttt{c\_api\_link.hpp}) that every platform binds.
 \end{itemize}
 
-\subsection*{src_linux_LgSpeakerControl (source of the Linux platform, C++ only)}
-\begin{itemize}
-  \item BlueZ RFCOMM transport (\texttt{rfcomm/});
-  \item the connect shim (\texttt{native/xboom\_linux.cpp}) and the shared library \texttt{libxboom\_ffi.so};
-  \item the core as the git submodule \texttt{core}.
-\end{itemize}
-Android and Windows will be \texttt{src_android_...} and \texttt{src_windows_...}: each supplies its transport and calls
-\texttt{xboom::capi::attach\_link}; the core does not change.
+\subsection*{src\_linux\_LgSpeakerControl (does not exist any more as a product)}
+Decision 2026-12-26: it produced no interface, so its code (BlueZ RFCOMM transport, connect shim, \texttt{libxboom\_ffi.so}) was copied to
+\texttt{test\_LgSpeakerControl/linux/} and the recipe to connect the driver to Linux is \texttt{USAGE\_AND\_LINUX.tex}. The old GitHub
+repository is left untouched and listed as a delete candidate in the Minervarr roadmap.
+Android and Windows would do the same: implement \texttt{ITransport}, call \texttt{xboom::capi::attach\_link}; the driver does not change.
 
 \subsection*{test_LgSpeakerControl (tests and examples, not products)}
 \begin{itemize}
-  \item \texttt{core/tests}: portable C++ suites; \texttt{linux/tests}: RFCOMM suite;
+  \item \texttt{core/tests}: portable C++ suites; \texttt{linux/}: transport, C ABI shim and \texttt{linux/tests} (RFCOMM suite);
   \item \texttt{examples/linux\_connect.cpp}: command-line connection example;
   \item \texttt{examples/prototype-python}: the original Python prototype, with its 180 tests and the two Bluetooth captures (\texttt{evidence/});
   \item \texttt{examples/gtk-python}: the GTK front end over the C ABI, with its 84 tests.
